@@ -4,7 +4,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const closeBtn = document.getElementById("closeEnquiryModal");
   const backdrop = document.getElementById("modalBackdrop");
   const form = document.querySelector("#enquiryModal form");
-  const submitBtn = form.querySelector('button[type="submit"]');
+  const submitBtn = form ? form.querySelector('button[type="submit"]') : null;
   const messageContainer = document.getElementById("formMessage");
 
   const resetFeedback = () => {

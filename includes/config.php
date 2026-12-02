@@ -1,10 +1,27 @@
 <?php
-// Load .env file (using a simple INI parser without external dependencies)
+// Load .env file (supports # and ; comments without INI syntax errors)
 $envFile = __DIR__ . '/../.env';
 if (file_exists($envFile)) {
-    $envVars = parse_ini_file($envFile);
-    if ($envVars) {
-        foreach ($envVars as $key => $value) {
+    $lines = file($envFile, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+    if ($lines !== false) {
+        foreach ($lines as $line) {
+            $trimmed = trim($line);
+            if ($trimmed === '' || $trimmed[0] === '#' || $trimmed[0] === ';') {
+                continue;
+            }
+            if (strpos($trimmed, '=') === false) {
+                continue;
+            }
+            list($key, $value) = explode('=', $trimmed, 2);
+            $key = trim($key);
+            $value = trim($value);
+            if (
+                strlen($value) >= 2 &&
+                (($value[0] === '"' && $value[strlen($value) - 1] === '"') ||
+                 ($value[0] === "'" && $value[strlen($value) - 1] === "'"))
+            ) {
+                $value = substr($value, 1, -1);
+            }
             $_ENV[$key] = $value;
             putenv("$key=$value");
         }
@@ -33,6 +50,13 @@ define('HOME_URL', BASE_URL);
 // Email Configuration
 define('ADMIN_EMAIL', env('ADMIN_EMAIL', 'enquiry@mosil.com'));
 define('CAREER_EMAIL', env('CAREER_EMAIL', 'resume@mosil.com'));
+if (env('SMTP_HOST')) define('SMTP_HOST', env('SMTP_HOST'));
+if (env('SMTP_PORT')) define('SMTP_PORT', env('SMTP_PORT'));
+if (env('SMTP_SECURE')) define('SMTP_SECURE', env('SMTP_SECURE'));
+if (env('SMTP_USER')) define('SMTP_USER', env('SMTP_USER'));
+if (env('SMTP_PASS')) define('SMTP_PASS', env('SMTP_PASS'));
+if (env('SMTP_FROM_EMAIL')) define('SMTP_FROM_EMAIL', env('SMTP_FROM_EMAIL'));
+if (env('SMTP_FROM_NAME')) define('SMTP_FROM_NAME', env('SMTP_FROM_NAME'));
 
 // Database Configuration
 define('DB_HOST', env('DB_HOST', 'localhost'));

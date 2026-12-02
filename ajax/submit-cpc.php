@@ -1,6 +1,9 @@
 <?php
 header('Content-Type: application/json');
 
+require_once __DIR__ . '/../includes/config.php';
+require_once __DIR__ . '/../includes/functions.php';
+
 // Security & Method Validation
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);
@@ -135,9 +138,6 @@ file_put_contents($filePath, json_encode($submissionData, JSON_PRETTY_PRINT));
 // 5. Email Notification to Engineering Team
 $toEmail = 'cpc-engineering@mosil.com';
 $emailSubject = "CPC Assessment Lead [{$leadScoreCategory}]: {$company} - {$fullName}";
-$emailHeaders = "From: MOSIL Campaigns <no-reply@mosil.com>\r\n";
-$emailHeaders .= "Reply-To: {$workEmail}\r\n";
-$emailHeaders .= "Content-Type: text/html; charset=UTF-8\r\n";
 
 $emailBody = "<h2>New Cost Per Component Assessment Submission</h2>";
 $emailBody .= "<p><strong>Lead Score:</strong> <span style='color:#FF6B00; font-weight:bold;'>{$leadScoreCategory}</span></p>";
@@ -153,7 +153,7 @@ $emailBody .= "<p><strong>Target Grease / Component:</strong> {$q5} / {$q7}</p>"
 $emailBody .= "<p><strong>Validation Route:</strong> {$q11}</p>";
 $emailBody .= "<hr><p><small>Saved to: {$submissionId}.json</small></p>";
 
-@mail($toEmail, $emailSubject, $emailBody, $emailHeaders);
+sendMail($toEmail, 'MOSIL Engineering Team', $emailSubject, $emailBody);
 
 // 6. Return JSON Response
 echo json_encode([

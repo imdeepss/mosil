@@ -781,14 +781,23 @@ function sendMail($toEmail, $toName, $subject, $body, $attachments = [])
     $mail = new \PHPMailer\PHPMailer\PHPMailer(true);
 
     try {
-        // SMTP Transport Configuration via Gmail
+        // SMTP Transport Configuration
+        $smtpUser = defined('SMTP_USER') ? SMTP_USER : 'mosil.lubes@gmail.com';
+        $smtpPass = defined('SMTP_PASS') ? SMTP_PASS : 'rsxv btoh fjqr hrqf';
+        $smtpSecure = defined('SMTP_SECURE') ? strtolower(SMTP_SECURE) : 'tls';
+        $fromEmail = defined('SMTP_FROM_EMAIL') ? SMTP_FROM_EMAIL : $smtpUser;
+        $fromName = defined('SMTP_FROM_NAME') ? SMTP_FROM_NAME : 'MOSIL Website Enquiry';
+
         $mail->isSMTP();
         $mail->Host = defined('SMTP_HOST') ? SMTP_HOST : 'smtp.gmail.com';
         $mail->SMTPAuth = true;
-        $mail->Username = defined('SMTP_USER') ? SMTP_USER : 'mosil.lubes@gmail.com';
-        $mail->Password = defined('SMTP_PASS') ? SMTP_PASS : 'rsxv btoh fjqr hrqf';
-        $mail->SMTPSecure = \PHPMailer\PHPMailer\PHPMailer::ENCRYPTION_STARTTLS;
+        $mail->Username = $smtpUser;
+        $mail->Password = $smtpPass;
+        $mail->SMTPSecure = ($smtpSecure === 'ssl' || $smtpSecure === 'smtps')
+            ? \PHPMailer\PHPMailer\PHPMailer::ENCRYPTION_SMTPS
+            : \PHPMailer\PHPMailer\PHPMailer::ENCRYPTION_STARTTLS;
         $mail->Port = defined('SMTP_PORT') ? (int)SMTP_PORT : 587;
+        $mail->Timeout = 15;
         $mail->CharSet = 'UTF-8';
 
         // SSL options to prevent certificate issues on local/Windows environments
@@ -800,9 +809,9 @@ function sendMail($toEmail, $toName, $subject, $body, $attachments = [])
             ]
         ];
 
-        // Sender: Authenticated Gmail account with Reply-To set to enquiry@mosil.com
-        $mail->setFrom('mosil.lubes@gmail.com', 'MOSIL Website Enquiry');
-        $mail->addReplyTo('enquiry@mosil.com', 'MOSIL Lubricants');
+        // Sender: Authenticated account with Reply-To set to enquiry@mosil.com
+        $mail->setFrom($fromEmail, $fromName);
+        $mail->addReplyTo(defined('ADMIN_EMAIL') ? ADMIN_EMAIL : 'enquiry@mosil.com', 'MOSIL Lubricants');
 
         // Recipient: Deliver to recipient (enquiry@mosil.com)
         $mail->addAddress($toEmail, $toName);
@@ -832,15 +841,17 @@ function sendMail($toEmail, $toName, $subject, $body, $attachments = [])
     } catch (\PHPMailer\PHPMailer\Exception $e) {
         error_log("Mailer Error: " . $mail->ErrorInfo);
 
-        // Fallback to server's native mail() using enquiry@mosil.com
-        $headers = "MIME-Version: 1.0\r\n";
-        $headers .= "Content-Type: text/html; charset=UTF-8\r\n";
-        $headers .= "From: MOSIL Lubricants <enquiry@mosil.com>\r\n";
-        $headers .= "Reply-To: enquiry@mosil.com\r\n";
-        $headers .= "X-Mailer: PHP/" . phpversion() . "\r\n";
+        // Only fall back to native mail() when there are no attachments, since basic mail() headers drop attachments
+        if (empty($attachments)) {
+            $headers = "MIME-Version: 1.0\r\n";
+            $headers .= "Content-Type: text/html; charset=UTF-8\r\n";
+            $headers .= "From: MOSIL Lubricants <enquiry@mosil.com>\r\n";
+            $headers .= "Reply-To: enquiry@mosil.com\r\n";
+            $headers .= "X-Mailer: PHP/" . phpversion() . "\r\n";
 
-        if (@mail($toEmail, $subject, $body, $headers)) {
-            return ['status' => 'success', 'message' => 'Email dispatched via server mail delivery.'];
+            if (@mail($toEmail, $subject, $body, $headers)) {
+                return ['status' => 'success', 'message' => 'Email dispatched via server mail delivery.'];
+            }
         }
 
         return ['status' => 'error', 'message' => $mail->ErrorInfo];

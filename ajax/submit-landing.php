@@ -75,6 +75,11 @@ if (db_execute($sql, $params)) {
     // --- EMAIL 2: Admin Notification ---
     $adminRecipient = (!empty($customEmailTo) && filter_var($customEmailTo, FILTER_VALIDATE_EMAIL)) ? $customEmailTo : ADMIN_EMAIL;
     $adminSubject = "[Landing Page] New Lead from /" . $landingSlug . " - " . $name;
+    $pincodeRow = !empty($pincode) ? "
+            <tr>
+                <td style='border: 1px solid #eeeeee; font-weight: bold;'>Pin Code</td>
+                <td style='border: 1px solid #eeeeee;'>" . htmlspecialchars($pincode) . "</td>
+            </tr>" : "";
     $adminBody = "
     <div style='font-family: Helvetica, Arial, sans-serif; color: #333; max-width: 600px;'>
         <h2 style='color: #1A3B1B; border-bottom: 2px solid #1A3B1B; padding-bottom: 10px;'>New Landing Page Lead</h2>
@@ -104,13 +109,7 @@ if (db_execute($sql, $params)) {
             <tr>
                 <td style='border: 1px solid #eeeeee; font-weight: bold;'>Landing Page</td>
                 <td style='border: 1px solid #eeeeee;'>" . htmlspecialchars($landingTitle) . " (/" . htmlspecialchars($landingSlug) . ")</td>
-            </tr>
-            <?php if (!empty($pincode)): ?>
-            <tr>
-                <td style='border: 1px solid #eeeeee; font-weight: bold;'>Pin Code</td>
-                <td style='border: 1px solid #eeeeee;'>" . htmlspecialchars($pincode) . "</td>
-            </tr>
-            <?php endif; ?>
+            </tr>{$pincodeRow}
             <tr style='background-color: #f9f9f9;'>
                 <td style='border: 1px solid #eeeeee; font-weight: bold; vertical-align: top;'>Message</td>
                 <td style='border: 1px solid #eeeeee;'>" . nl2br(htmlspecialchars($message)) . "</td>

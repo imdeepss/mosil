@@ -173,7 +173,11 @@ document.addEventListener("DOMContentLoaded", function () {
       return;
     }
 
-    const ajaxEndpoint = "/ajax/career.php";
+    const ajaxEndpoint =
+      careerForm.dataset.url ||
+      (typeof SITE_URL !== "undefined"
+        ? `${SITE_URL}/ajax/career.php`
+        : "/ajax/career.php");
 
     // UI Feedback: Start Loading
     const originalBtnText = submitBtn.innerHTML;
