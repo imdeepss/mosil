@@ -841,20 +841,30 @@ function sendMail($toEmail, $toName, $subject, $body, $attachments = [])
     } catch (\PHPMailer\PHPMailer\Exception $e) {
         error_log("Mailer Error: " . $mail->ErrorInfo);
 
-        // Only fall back to native mail() when there are no attachments, since basic mail() headers drop attachments
-        if (empty($attachments)) {
-            $headers = "MIME-Version: 1.0\r\n";
-            $headers .= "Content-Type: text/html; charset=UTF-8\r\n";
-            $headers .= "From: MOSIL Lubricants <enquiry@mosil.com>\r\n";
-            $headers .= "Reply-To: enquiry@mosil.com\r\n";
-            $headers .= "X-Mailer: PHP/" . phpversion() . "\r\n";
+        $smtpError = $mail->ErrorInfo;
 
-            if (@mail($toEmail, $subject, $body, $headers)) {
-                return ['status' => 'success', 'message' => 'Email dispatched via server mail delivery.'];
+        // Fall back to the server's mail() transport via a fresh PHPMailer, which
+        // keeps attachments (resumes, TDS files) that a raw mail() call would drop.
+        $fallback = new \PHPMailer\PHPMailer\PHPMailer(true);
+        try {
+            $fallback->isMail();
+            $fallback->CharSet = 'UTF-8';
+            $fallback->setFrom('enquiry@mosil.com', 'MOSIL Lubricants');
+            $fallback->addReplyTo(defined('ADMIN_EMAIL') ? ADMIN_EMAIL : 'enquiry@mosil.com', 'MOSIL Lubricants');
+            $fallback->addAddress($toEmail, $toName);
+            $fallback->isHTML(true);
+            $fallback->Subject = $subject;
+            $fallback->Body = $body;
+            foreach ($attachments as $filePath => $fileName) {
+                is_int($filePath) ? $fallback->addAttachment($fileName) : $fallback->addAttachment($filePath, $fileName);
             }
+            $fallback->send();
+            return ['status' => 'success', 'message' => 'Email dispatched via server mail delivery.'];
+        } catch (\PHPMailer\PHPMailer\Exception $fallbackError) {
+            error_log("Mailer fallback Error: " . $fallback->ErrorInfo);
         }
 
-        return ['status' => 'error', 'message' => $mail->ErrorInfo];
+        return ['status' => 'error', 'message' => $smtpError];
     }
 }
 
