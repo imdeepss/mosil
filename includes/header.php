@@ -132,7 +132,7 @@ header("Referrer-Policy: strict-origin-when-cross-origin");
     <!-- libraries -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
     <link rel="stylesheet" href="<?php echo SITE_URL; ?>/assets/css/common.css?v=<?php echo time(); ?>">
-    <link rel="stylesheet" href="<?php echo SITE_URL; ?>/assets/css/sara-modal.css?v=<?php echo time(); ?>">
+    <?php /* <link rel="stylesheet" href="<?php echo SITE_URL; ?>/assets/css/sara-modal.css?v=<?php echo time(); ?>"> */ ?>
      
     <!-- Page Specific CSS -->
     <?php
@@ -653,4 +653,4 @@ header("Referrer-Policy: strict-origin-when-cross-origin");
         });
     </script>
 
-    <?php include 'sara-modal.php'; ?>
+    <?php /* include 'sara-modal.php'; */ ?>

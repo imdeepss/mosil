@@ -237,6 +237,7 @@ endif; ?>
 
 
 <!-- Sarah AI Floating Button with "Ask Sarah" Text -->
+<?php /*
 <button type="button" onclick="openEvaModal()" aria-label="Open Sarah AI Assistant" class="sarah-float-btn">
     <div class="sarah-avatar">
         <img src="<?php echo SITE_URL; ?>/assets/icons/png/sarah111.jpeg" alt="Sarah AI"
@@ -253,6 +254,7 @@ endif; ?>
         </svg>
     </div>
 </button>
+*/ ?>
 
 <!-- Chatbase Tooltip -->
 <!-- <div class="chatbase-tooltip">AI Search or Ask Anything</div> -->
