@@ -175,8 +175,8 @@ header("Referrer-Policy: strict-origin-when-cross-origin");
 
     <header class="fixed top-0 z-50 h-[100px] w-full left-0 right-0">
         <div class="header-backdrop absolute inset-0 w-full h-full bg-[#0e0e0e]/40 backdrop-blur-[18px] -z-10"></div>
-        <div class="container flex h-full items-center justify-between header-inner">
-            <div class="shrink-0 header-logo">
+        <div class="container flex h-full items-center justify-between lg:gap-4 xl:gap-5 lg:!px-5 xl:!px-6">
+            <div class="shrink-0 lg:mr-2 xl:mr-3 2xl:mr-4">
                 <a href="<?php echo SITE_URL; ?>" class="block">
                     <img src="<?php echo SITE_URL; ?>/assets/images/logos/mosil.webp" alt="MOSIL" width="130"
                         height="60" class="block h-[50px] md:h-[60px] w-auto">
@@ -184,13 +184,13 @@ header("Referrer-Policy: strict-origin-when-cross-origin");
             </div>
 
             <!-- Desktop Navigation Menu -->
-            <nav class="hidden lg:flex items-center gap-1 xl:gap-2 h-full header-nav">
+            <nav class="hidden lg:flex items-center lg:gap-1 xl:gap-1.5 h-full">
                 <?php foreach ($sidebarNav as $navItem): ?>
                     <?php if (isset($navItem['submenu'])):
                         $isSubActive = in_array($currentPage, ['newsroom', 'blog', 'blog-detail', 'case-studies', 'case-study-detail', 'events', 'event-detail', 'glossary', 'faqs']);
                         ?>
                         <div class="desktop-nav-item <?php echo $isSubActive ? 'is-active' : ''; ?>">
-                            <a href="<?php echo SITE_URL . $navItem['url']; ?>" class="desktop-nav-link" aria-haspopup="true">
+                            <a href="<?php echo SITE_URL . $navItem['url']; ?>" class="desktop-nav-link py-2 px-2.5 xl:px-3 2xl:px-3.5 text-[14.5px] xl:text-[16px] 2xl:text-[16.5px]" aria-haspopup="true">
                                 <span><?php echo $navItem['label']; ?></span>
                                 <svg class="w-3.5 h-3.5 transition-transform duration-300 opacity-65 group-hover:opacity-100 group-hover:rotate-180"
                                     viewBox="0 0 20 20" fill="currentColor">
@@ -222,7 +222,7 @@ header("Referrer-Policy: strict-origin-when-cross-origin");
                         }
                         ?>
                         <div class="desktop-nav-item <?php echo $isActive ? 'is-active' : ''; ?>">
-                            <a href="<?php echo SITE_URL . $navItem['url']; ?>" class="desktop-nav-link">
+                            <a href="<?php echo SITE_URL . $navItem['url']; ?>" class="desktop-nav-link py-2 px-2.5 xl:px-3 2xl:px-3.5 text-[14.5px] xl:text-[16px] 2xl:text-[16.5px]">
                                 <?php echo $navItem['label']; ?>
                             </a>
                         </div>
@@ -233,7 +233,7 @@ header("Referrer-Policy: strict-origin-when-cross-origin");
             <div class="flex items-center md:gap-8 gap-4">
 
                 <!-- Header Search (Desktop) - Exactly as original -->
-                <div class="relative hidden h-[40px] w-[300px] md:block header-search-wrap">
+                <div class="relative hidden h-[40px] w-[260px] lg:w-[210px] xl:w-[240px] 2xl:w-[260px] md:block">
                     <input type="text" name="search" placeholder="Search"
                         class="search-input h-full w-full rounded-full outline outline-1 outline-offset-[-0.50px] outline-white bg-zinc-400/30 pl-5 pr-10 text-sm text-white placeholder-white" />
                     <img src="<?php echo SITE_URL; ?>/assets/icons/png/search.png" alt="Search"
