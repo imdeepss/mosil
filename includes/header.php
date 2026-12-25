@@ -126,16 +126,7 @@ header("Referrer-Policy: strict-origin-when-cross-origin");
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
     <link rel="stylesheet" href="<?php echo SITE_URL; ?>/assets/css/common.css?v=<?php echo time(); ?>">
     <link rel="stylesheet" href="<?php echo SITE_URL; ?>/assets/css/sara-modal.css?v=<?php echo time(); ?>">
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-J8BDPPXN66"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
-
-        gtag('config', 'G-J8BDPPXN66');
-    </script>
-
+     
     <!-- Page Specific CSS -->
     <?php
     $pageCss = 'assets/css/' . $page . '.css';
@@ -650,6 +641,13 @@ header("Referrer-Policy: strict-origin-when-cross-origin");
             }
         });
     </script>
+
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MNB4PP9G"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 
 
     <?php include 'sara-modal.php'; ?>
