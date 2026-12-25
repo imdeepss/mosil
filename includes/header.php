@@ -175,8 +175,8 @@ header("Referrer-Policy: strict-origin-when-cross-origin");
 
     <header class="fixed top-0 z-50 h-[100px] w-full left-0 right-0">
         <div class="header-backdrop absolute inset-0 w-full h-full bg-[#0e0e0e]/40 backdrop-blur-[18px] -z-10"></div>
-        <div class="container flex h-full items-center justify-between">
-            <div class="shrink-0">
+        <div class="container flex h-full items-center justify-between header-inner">
+            <div class="shrink-0 header-logo">
                 <a href="<?php echo SITE_URL; ?>" class="block">
                     <img src="<?php echo SITE_URL; ?>/assets/images/logos/mosil.webp" alt="MOSIL" width="130"
                         height="60" class="block h-[50px] md:h-[60px] w-auto">
@@ -184,7 +184,7 @@ header("Referrer-Policy: strict-origin-when-cross-origin");
             </div>
 
             <!-- Desktop Navigation Menu -->
-            <nav class="hidden lg:flex items-center gap-1 xl:gap-2 h-full">
+            <nav class="hidden lg:flex items-center gap-1 xl:gap-2 h-full header-nav">
                 <?php foreach ($sidebarNav as $navItem): ?>
                     <?php if (isset($navItem['submenu'])):
                         $isSubActive = in_array($currentPage, ['newsroom', 'blog', 'blog-detail', 'case-studies', 'case-study-detail', 'events', 'event-detail', 'glossary', 'faqs']);
@@ -233,7 +233,7 @@ header("Referrer-Policy: strict-origin-when-cross-origin");
             <div class="flex items-center md:gap-8 gap-4">
 
                 <!-- Header Search (Desktop) - Exactly as original -->
-                <div class="relative hidden h-[40px] w-[300px] md:block">
+                <div class="relative hidden h-[40px] w-[300px] md:block header-search-wrap">
                     <input type="text" name="search" placeholder="Search"
                         class="search-input h-full w-full rounded-full outline outline-1 outline-offset-[-0.50px] outline-white bg-zinc-400/30 pl-5 pr-10 text-sm text-white placeholder-white" />
                     <img src="<?php echo SITE_URL; ?>/assets/icons/png/search.png" alt="Search"
