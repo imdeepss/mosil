@@ -1,5 +1,5 @@
-import * as THREE from "https://cdn.skypack.dev/three@0.128.0";
-import { RoundedBoxGeometry } from "https://cdn.skypack.dev/three@0.128.0/examples/jsm/geometries/RoundedBoxGeometry.js";
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.module.js";
+import { RoundedBoxGeometry } from "./RoundedBoxGeometry.js";
 
 document.addEventListener("DOMContentLoaded", function () {
   // Responsive Container Logic

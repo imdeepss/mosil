@@ -46,6 +46,13 @@ header("Referrer-Policy: strict-origin-when-cross-origin");
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-MNB4PP9G');</script>
+    <!-- End Google Tag Manager -->
     <meta name="author" content="MOSIL Lubricants Pvt. Ltd.">
     <title><?php echo isset($pageTitle) ? $pageTitle : SITE_NAME; ?></title>
     <?php if (isset($page) && $page === 'home'): ?>
@@ -161,6 +168,10 @@ header("Referrer-Policy: strict-origin-when-cross-origin");
 </head>
 
 <body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MNB4PP9G"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
 
     <header class="fixed top-0 z-50 h-[100px] w-full left-0 right-0">
         <div class="header-backdrop absolute inset-0 w-full h-full bg-[#0e0e0e]/40 backdrop-blur-[18px] -z-10"></div>
@@ -641,13 +652,5 @@ header("Referrer-Policy: strict-origin-when-cross-origin");
             }
         });
     </script>
-
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MNB4PP9G"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
-
 
     <?php include 'sara-modal.php'; ?>
