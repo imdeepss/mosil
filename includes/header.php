@@ -145,7 +145,8 @@ header("Referrer-Policy: strict-origin-when-cross-origin");
     $currentPage = isset($page) ? $page : 'home';
     $sidebarNav = [
         ['label' => 'Home', 'url' => '/'],
-        ['label' => 'Product Finder', 'url' => '/product-finder'],
+        ['label' => 'Product', 'url' => '/product-finder/product-categories'],
+        ['label' => 'Solution', 'url' => '/product-finder/industry-categories'],
         ['label' => 'Quadra Approach', 'url' => '/quadra-approach'],
         ['label' => 'About', 'url' => '/about'],
         [
@@ -159,7 +160,6 @@ header("Referrer-Policy: strict-origin-when-cross-origin");
                 ['label' => 'FAQs', 'url' => '/faqs'],
             ]
         ],
-        ['label' => 'Career', 'url' => '/careers'],
         ['label' => 'Contact', 'url' => '/contact']
     ];
     ?>
@@ -216,8 +216,12 @@ header("Referrer-Policy: strict-origin-when-cross-origin");
                         </div>
                     <?php else:
                         $itemSlug = trim($navItem['url'], '/');
+                        $listingType = $_GET['type'] ?? '';
                         $isActive = ($currentPage === 'home' && empty($itemSlug)) || ($currentPage === $itemSlug);
-                        if ($navItem['url'] === '/careers' && ($currentPage === 'careers' || $currentPage === 'career')) {
+                        if ($navItem['label'] === 'Product' && ($currentPage === 'product-category' || ($currentPage === 'product-listing' && $listingType === 'product'))) {
+                            $isActive = true;
+                        }
+                        if ($navItem['label'] === 'Solution' && ($currentPage === 'industry-category' || ($currentPage === 'product-listing' && $listingType === 'industry'))) {
                             $isActive = true;
                         }
                         ?>

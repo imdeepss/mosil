@@ -2,6 +2,7 @@
 $pageTitle = 'Careers - Join Our Team | MOSIL';
 $metaDescription = 'Looking for a rewarding career in the specialty lubricants industry? Explore current job openings and career opportunities at MOSIL and join our growing team.';
 $positions = getCareerPosition();
+$preselectedPosition = trim($_GET['position'] ?? '');
 
 ?>
 <!-- Hero Section -->
@@ -74,9 +75,11 @@ $positions = getCareerPosition();
                     <div class="relative w-full">
                         <select name="position" id="positionSelect" required
                             class="appearance-none flex w-full px-4 py-3 items-center rounded-[4px] border border-[#DEDEDE] bg-[#FFF] text-[#757575] focus:outline-none focus:border-main-green cursor-pointer transition-colors">
-                            <option value="" disabled selected>Position</option>
-                            <?php foreach ($positions as $position): ?>
-                                <option value="<?= htmlspecialchars($position['position']) ?>" class="text-black">
+                            <option value="" disabled <?php echo $preselectedPosition === '' ? 'selected' : ''; ?>>Position</option>
+                            <?php foreach ($positions as $position):
+                                $isSelectedPos = ($preselectedPosition !== '' && strcasecmp($preselectedPosition, $position['position']) === 0);
+                            ?>
+                                <option value="<?= htmlspecialchars($position['position']) ?>" class="text-black" <?php echo $isSelectedPos ? 'selected' : ''; ?>>
                                     <?= htmlspecialchars($position['position']) ?>
                                 </option>
                             <?php endforeach; ?>
