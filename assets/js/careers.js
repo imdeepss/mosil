@@ -1,6 +1,7 @@
 document.addEventListener("DOMContentLoaded", function () {
   const careerForm = document.getElementById("careerForm");
-  const submitBtn = document.getElementById("submitBtn");
+  if (!careerForm) return;
+  const submitBtn = careerForm.querySelector('button[type="submit"]');
   const fileInput = document.getElementById("upload");
   const fileLabel = document.getElementById("fileLabel").querySelector("span");
   const formResponse = document.getElementById("formResponse");

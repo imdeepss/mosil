@@ -2,114 +2,103 @@
 // pages/contact.php
 $pageTitle = 'Contact Us - Get in Touch with Our Experts | MOSIL';
 $metaDescription = 'Contact MOSIL for inquiries, support, or consultations regarding our custom lubrication solutions. Our experts are ready to assist you.';
-$careerPositions = function_exists('getCareerPosition') ? getCareerPosition() : [];
+$positions = getCareerPosition();
 ?>
 <h1 class="sr-only"><?php echo isset($pageTitle) ? htmlspecialchars($pageTitle) : 'Contact Us'; ?></h1>
 <section class="h-[100px] sticky top-0 z-10 bg-white"></section>
 
-<section class="container px-4 lg:px-0 pb-12 md:pb-16">
+<section class="container">
     <nav
         class="flex items-center breadcrumbs gap-1 text-[14px] md:text-[16px] leading-[150%] tracking-[0.015em] capitalize flex-wrap py-6">
-        <a href="<?php echo SITE_URL; ?>/" class="text-[#A3A3A3] font-light hover:text-main-green transition-colors">Home</a>
+        <a href="<?php echo SITE_URL; ?>/" class="text-[#A3A3A3] font-light">Home</a>
         <span>
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
                 <path d="M7.5 4.16683L13.3333 10.0002L7.5 15.8335" stroke="#A3A3A3" stroke-width="2"
                     stroke-linecap="round" stroke-linejoin="round" />
             </svg>
         </span>
-        <span class="text-[#575757] font-bold">Contact Us</span>
+        <a href="<?php echo SITE_URL; ?>/product-finder" class="text-[#575757] font-bold">Contact Us</a>
     </nav>
-
-    <div class="flex flex-col-reverse lg:flex-row items-stretch rounded-2xl overflow-hidden border border-[#E5EAE5] bg-white shadow-[0_20px_50px_rgba(26,59,27,0.07)]">
+    <div class="flex flex-col md:flex-row flex-col-reverse items-stretch -mx-4">
         <div
-            class="p-6 sm:p-8 lg:px-12 lg:py-10 flex flex-col gap-6 bg-[#F7F8F7] relative z-0 flex-1">
-            <div class="absolute inset-0 opacity-40 pointer-events-none w-full h-full -z-10">
+            class="md:py-6 md:px-12 px-4 py-4 flex flex-col md:gap-6 gap-4 bg-[#F5F5F5] relative z-0 flex-1 md:pb-6 pb-7">
+            <div class="absolute inset-0 opacity-50 pointer-events-none w-full h-full -z-10">
                 <img src="<?php echo SITE_URL ?>/assets/images/ui/Vector.png" class="w-full h-full object-contain"
                     alt="Decorative background pattern" role="presentation" loading="lazy">
             </div>
 
-            <div class="py-1">
+            <div class="py-3.5">
                 <span
-                    class="inline-block text-[#1A3B1B] bg-[#1A3B1B]/10 px-3 py-1 rounded-full font-semibold text-[11px] leading-[120%] tracking-[0.08em] uppercase mb-2.5">
+                    class="text-[#666666] font-base font-normal text-[10px] leading-[120%] tracking-[0.015em] uppercase md:text-[12px] md:tracking-[0.015em] md:overflow-hidden md:text-ellipsis md:whitespace-nowrap mb-1">
                     Contact Us
                 </span>
-                <div class="border-b-2 border-primary pb-2.5">
+                <div class="border-b-2 border-primary pb-1">
                     <h2
-                        class="text-[#1A3B1B] font-base font-normal text-[24px] leading-[130%] tracking-[0.01em] md:text-[36px] md:leading-[120%] md:tracking-normal">
+                        class="text-[#1A3B1B] font-base font-normal text-[24px] leading-[135%] tracking-[0.015em] capitalize md:text-[40px] md:leading-[120%] md:tracking-normal md:overflow-hidden md:text-ellipsis md:whitespace-nowrap md:whitespace-nowrap">
                         Can't find what you are looking for?
                     </h2>
                 </div>
-                <p class="text-[#575757] text-[14px] md:text-[15px] leading-[155%] mt-3">
-                    Share your lubrication challenge or product requirement—our application engineers will get back to you promptly.
-                </p>
             </div>
 
             <form id="contactForm" method="POST" action="" class="scroll-mt-20" novalidate>
 
                 <div
-                    class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5 text-[#2E2E2E] font-helvetica font-normal text-[15px] leading-[140%]">
+                    class="grid grid-cols-1 md:grid-cols-2 md:gap-4 gap-4 mb-4 text-[#757575] font-helvetica font-normal text-[20px] leading-[140%] tracking-[0.01em]">
                     <!-- Name -->
                     <div class="flex flex-col">
-                        <label class="text-[12px] font-semibold uppercase tracking-wider text-[#575757] mb-1.5">Full Name *</label>
-                        <input type="text" name="name" required placeholder="Enter your full name"
-                            class="flex w-full px-4 py-3 items-center rounded-lg border border-[#DEDEDE] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:border-main-green focus:ring-2 focus:ring-main-green/15 transition-all">
+                        <input type="text" name="name" required placeholder="Name"
+                            class="flex w-full px-4 py-3 items-center rounded-[4px] border border-[#DEDEDE] bg-[#FFF] placeholder:text-[#757575] focus:outline-none focus:border-main-green transition-colors">
                         <span class="error-text hidden text-xs text-red-500 mt-1">Name is required</span>
                     </div>
 
                     <!-- Email -->
                     <div class="flex flex-col">
-                        <label class="text-[12px] font-semibold uppercase tracking-wider text-[#575757] mb-1.5">Work Email *</label>
-                        <input type="email" name="email" required placeholder="name@company.com"
-                            class="flex w-full px-4 py-3 items-center rounded-lg border border-[#DEDEDE] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:border-main-green focus:ring-2 focus:ring-main-green/15 transition-all">
+                        <input type="email" name="email" required placeholder="Email"
+                            class="flex w-full px-4 py-3 items-center rounded-[4px] border border-[#DEDEDE] bg-[#FFF] placeholder:text-[#757575] focus:outline-none focus:border-main-green transition-colors">
                         <span class="error-text hidden text-xs text-red-500 mt-1">Valid email is required</span>
                     </div>
 
                     <!-- Phone -->
                     <div class="flex flex-col">
-                        <label class="text-[12px] font-semibold uppercase tracking-wider text-[#575757] mb-1.5">Phone Number *</label>
-                        <input type="tel" name="contact" required placeholder="+91 98765 43210"
-                            class="flex w-full px-4 py-3 items-center rounded-lg border border-[#DEDEDE] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:border-main-green focus:ring-2 focus:ring-main-green/15 transition-all">
+                        <input type="tel" name="contact" required placeholder="+91 Phone"
+                            class="flex w-full px-4 py-3 items-center rounded-[4px] border border-[#DEDEDE] bg-[#FFF] placeholder:text-[#757575] focus:outline-none focus:border-main-green transition-colors">
                         <span class="error-text hidden text-xs text-red-500 mt-1">Valid phone number is required</span>
                     </div>
 
                     <!-- Company -->
                     <div class="flex flex-col">
-                        <label class="text-[12px] font-semibold uppercase tracking-wider text-[#575757] mb-1.5">Company Name *</label>
-                        <input type="text" name="company_name" required placeholder="Your company or plant name"
-                            class="flex w-full px-4 py-3 items-center rounded-lg border border-[#DEDEDE] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:border-main-green focus:ring-2 focus:ring-main-green/15 transition-all">
+                        <input type="text" name="company_name" required placeholder="Company Name"
+                            class="flex w-full px-4 py-3 items-center rounded-[4px] border border-[#DEDEDE] bg-[#FFF] placeholder:text-[#757575] focus:outline-none focus:border-main-green transition-colors">
                         <span class="error-text hidden text-xs text-red-500 mt-1">Company name is required</span>
                     </div>
 
                     <!-- Pin Code -->
                     <div class="flex flex-col">
-                        <label class="text-[12px] font-semibold uppercase tracking-wider text-[#575757] mb-1.5">Pin Code *</label>
-                        <input type="text" name="pincode" required placeholder="e.g. 400710"
-                            class="flex w-full px-4 py-3 items-center rounded-lg border border-[#DEDEDE] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:border-main-green focus:ring-2 focus:ring-main-green/15 transition-all">
+                        <input type="text" name="pincode" required placeholder="Pin Code"
+                            class="flex w-full px-4 py-3 items-center rounded-[4px] border border-[#DEDEDE] bg-[#FFF] placeholder:text-[#757575] focus:outline-none focus:border-main-green transition-colors">
                         <span class="error-text hidden text-xs text-red-500 mt-1">Valid Pin Code is required</span>
                     </div>
 
                     <!-- Subject -->
                     <div class="flex flex-col">
-                        <label class="text-[12px] font-semibold uppercase tracking-wider text-[#575757] mb-1.5">Subject *</label>
-                        <input type="text" name="subject" required placeholder="Product or enquiry topic"
+                        <input type="text" name="subject" required placeholder="Subject"
                             value="<?= htmlspecialchars($product['name'] ?? '') ?>"
-                            class="flex w-full px-4 py-3 items-center rounded-lg border border-[#DEDEDE] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:border-main-green focus:ring-2 focus:ring-main-green/15 transition-all">
+                            class="flex w-full px-4 py-3 items-center rounded-[4px] border border-[#DEDEDE] bg-[#FFF] placeholder:text-[#757575] focus:outline-none focus:border-main-green transition-colors">
                         <span class="error-text hidden text-xs text-red-500 mt-1">Subject is required</span>
                     </div>
 
                     <!-- Message -->
                     <div class="md:col-span-2 flex flex-col">
-                        <label class="text-[12px] font-semibold uppercase tracking-wider text-[#575757] mb-1.5">Message *</label>
-                        <textarea name="message" required placeholder="Write your message, application details, or operating conditions here..." rows="4"
-                            class="flex w-full px-4 py-3 items-center rounded-lg border border-[#DEDEDE] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:border-main-green focus:ring-2 focus:ring-main-green/15 transition-all"></textarea>
+                        <textarea name="message" required placeholder="Write your message here" rows="4"
+                            class="flex w-full px-4 py-3 items-center rounded-[4px] border border-[#DEDEDE] bg-[#FFF] placeholder:text-[#757575] focus:outline-none focus:border-main-green transition-colors"></textarea>
                         <span class="error-text hidden text-xs text-red-500 mt-1">Message is required</span>
                     </div>
                 </div>
-                <div id="contactResponse" class="hidden my-4 p-4 rounded-lg text-center text-sm font-medium"></div>
+                <div id="contactResponse" class="hidden my-4 p-4 rounded text-center text-sm font-medium"></div>
                 <div class="text-center">
                     <button type="submit" id="submitBtn"
-                        class="bg-main-green text-white font-semibold text-[16px] leading-[150%] tracking-[0.02em] md:text-[18px] w-full disabled:bg-main-green/50 disabled:cursor-not-allowed py-3.5 rounded-full text-center cursor-pointer btn-gradient-hover shadow-md hover:shadow-lg transition-all">
-                        Send Enquiry
+                        class="bg-main-green text-white font-normal text-[16px] leading-[150%] tracking-[0.24px] md:font-bold md:text-[20px] md:leading-[135%] md:tracking-[0.2px] w-full disabled:bg-main-green/50 disabled:cursor-not-allowed py-4 rounded-full text-center cursor-pointer btn-gradient-hover">
+                        Send
                     </button>
                 </div>
             </form>
@@ -208,7 +197,7 @@ $careerPositions = function_exists('getCareerPosition') ? getCareerPosition() : 
                             })
                             .finally(() => {
                                 btn.disabled = false;
-                                btn.textContent = 'Send Enquiry';
+                                btn.textContent = 'Send';
                             });
 
                         function showResponse(msg, type) {
@@ -225,43 +214,19 @@ $careerPositions = function_exists('getCareerPosition') ? getCareerPosition() : 
             </script>
         </div>
 
-        <div class="relative lg:w-[460px] xl:w-[500px] lg:h-auto w-full h-[380px] shrink-0 overflow-hidden group">
+        <div class="relative md:w-[526px] md:h-auto w-full h-[404px] shrink-0 overflow-hidden">
             <img src="<?php echo SITE_URL ?>/assets/images/ui/contact-us-banner.png"
-                class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                class="w-full h-full object-cover transition-transform duration-500 ease-in-out hover:scale-110"
                 alt="Get in touch" loading="lazy">
-            <div class="absolute inset-0 bg-gradient-to-t from-[#0D2010]/95 via-[#1A3B1B]/45 to-black/15"></div>
 
-            <div class="absolute inset-0 z-10 p-6 sm:p-8 flex flex-col justify-between">
-                <div class="inline-flex items-center gap-2 self-start px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-white text-xs font-medium tracking-wide">
-                    <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
-                    <span>Technical &amp; Sales Desk</span>
-                </div>
 
-                <div class="space-y-4">
-                    <div>
-                        <h2 class="text-[34px] sm:text-[42px] leading-[1.2] tracking-[0.01em] text-white font-normal mb-2">
-                            Get in touch
-                        </h2>
-                        <p class="text-[15px] sm:text-[16px] text-white/90 leading-relaxed">
-                            Our expert team will support you in finding systems best suited for your needs.
-                        </p>
-                    </div>
-
-                    <div class="pt-3 border-t border-white/20 flex flex-col gap-2 text-sm text-white/90">
-                        <a href="tel:+919619234158" class="inline-flex items-center gap-2.5 hover:text-primary transition-colors">
-                            <svg class="w-4 h-4 text-primary shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
-                            </svg>
-                            <span>+91 9619234158</span>
-                        </a>
-                        <a href="mailto:enquiry@mosil.com" class="inline-flex items-center gap-2.5 hover:text-primary transition-colors">
-                            <svg class="w-4 h-4 text-primary shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-                            </svg>
-                            <span>enquiry@mosil.com</span>
-                        </a>
-                    </div>
-                </div>
+            <div class="absolute bottom-0 left-0 z-10 px-8 py-6 w-full">
+                <h2 class="text-[48px] leading-[1.35] tracking-[0.01em] text-white font-normal mb-1">
+                    Get in touch
+                </h2>
+                <p class="text-lg text-white">
+                    Our expert team will support you in finding systems best suited for your needs.
+                </p>
             </div>
         </div>
 
@@ -269,76 +234,75 @@ $careerPositions = function_exists('getCareerPosition') ? getCareerPosition() : 
 
 </section>
 
-<section class="bg-white">
-    <div class="container px-4 lg:px-0 py-10 md:py-16">
+<section>
+    <div class="container md:py-20 py-12">
         <div class="py-3.5">
             <span
-                class="text-[#666666] font-base font-normal text-[10px] leading-[120%] tracking-[0.015em] uppercase md:text-[12px] md:tracking-[0.015em] mb-1 block">
+                class="text-[#666666] font-base font-normal text-[10px] leading-[120%] tracking-[0.015em] uppercase md:text-[12px] md:tracking-[0.015em] md:overflow-hidden md:text-ellipsis md:whitespace-nowrap mb-1">
                 Our locations
             </span>
             <div class="border-b-2 border-primary pb-1">
                 <h2
-                    class="text-[#1A3B1B] font-base font-normal text-[24px] leading-[135%] tracking-[0.015em] capitalize md:text-[40px] md:leading-[120%] md:tracking-normal">
+                    class="text-[#1A3B1B] font-base font-normal text-[24px] leading-[135%] tracking-[0.015em] capitalize md:text-[40px] md:leading-[120%] md:tracking-normal md:overflow-hidden md:text-ellipsis md:whitespace-nowrap">
                     Where we operate from
                 </h2>
             </div>
         </div>
 
         <div
-            class="grid grid-cols-1 md:grid-cols-2 mt-4 md:mt-8 bg-[#F5F5F5] items-center relative rounded-2xl overflow-hidden border border-[#EAEAEA] shadow-sm">
+            class="grid grid-cols-1 md:grid-cols-2 md:mt-8 mt-2 bg-[#F5F5F5] items-center relative rounded-tr-[80px] md:rounded-tr-[0]">
             <div class="absolute bottom-[84px] left-1/2 -translate-x-1/2 z-10 hidden md:block">
                 <img src="<?php echo SITE_URL ?>/assets/images/ui/drop-with-bg.svg" alt="Decorative Drop">
             </div>
             <div
-                class="w-full md:h-full h-[346px] min-h-[380px] overflow-hidden relative group rounded-tr-[80px] md:rounded-tr-[120px]">
+                class="w-full md:h-full h-[346px] overflow-hidden relative group rounded-[2px] md:rounded-[4px] rounded-tr-[80px] md:rounded-tr-[120px]">
                 <img src="<?php echo SITE_URL ?>/assets/images/ui/mumbai-v2.png"
-                    class="absolute inset-0 w-full h-full object-cover rounded-tr-[80px] md:rounded-tr-[120px] transition-transform duration-700 ease-in-out group-hover:scale-105"
+                    class="absolute inset-4 md:inset-0 w-full h-full object-cover rounded-[2px] md:rounded-[4px] rounded-tr-[80px] md:rounded-tr-[120px] transition-transform duration-700 ease-in-out group-hover:scale-110"
                     alt="Mumbai Head Office" loading="lazy">
-                <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent"></div>
-                <div class="flex items-start justify-end px-8 py-6 z-10 relative h-full w-full flex-col">
-                    <p class="text-[#FFFFFF] font-base font-normal text-[22px] leading-[135%] tracking-[0.01em] mb-1">
+                <div class="flex items-start justify-end px-6 py-4 z-10 relative h-full w-full flex-col">
+                    <p class="text-[#FFFFFF] font-base font-normal text-[24px] leading-[135%] tracking-[0.01em] mb-1">
                         Navi Mumbai,
                     </p>
-                    <h3 class="text-[#FFFFFF] font-base font-normal text-[38px] leading-[125%] tracking-[0.01em]">
+                    <h3 class="text-[#FFFFFF] font-base font-normal text-[40px] leading-[135%] tracking-[0.01em]">
                         India
                     </h3>
                 </div>
 
             </div>
             <div class="flex flex-col justify-center h-full relative">
-                <div class="absolute -top-12 right-0 z-10 w-[96px] h-[96px] md:hidden block">
+                <div class="absolute -top-15 right-0 z-10 w-[100px] h-[100px] md:hidden block">
                     <img src="<?php echo SITE_URL ?>/assets/images/ui/drop-with-bg.svg" alt="Decorative Drop"
                         class="w-full h-full object-contain">
                 </div>
-                <div class="md:py-14 md:pl-20 md:pr-14 py-8 px-6">
+                <div class="md:pt-15 md:pl-26 md:pr-20 md:pb-19 py-4 px-4">
 
                     <h2
-                        class="text-[#1A3B1B] font-base font-normal md:text-[38px] md:leading-[120%] text-[28px] leading-[135%] capitalize md:mb-4 mb-5">
+                        class="text-[#1A3B1B] font-base font-normal md:text-[40px] md:leading-[120%] text-[28px] leading-[135%] capitalize md:mb-4 mb-6.5">
                         MOSIL head office
                     </h2>
 
                     <p
-                        class="text-[#666666] font-base font-normal text-[16px] leading-[150%] tracking-[0.015em] md:mb-7 mb-6 md:max-w-md">
+                        class="text-[#666666] font-base font-normal text-[16px] leading-[150%] tracking-[0.015em] md:mb-8 mb-6 md:max-w-md">
                         Headquartered in fast paced and innovative Mumbai, we cater to our customer's specific needs
                         globally.
                     </p>
 
                     <ul
-                        class="text-[#666666] font-base font-normal text-[15px] md:text-[16px] leading-[150%] tracking-[0.015em] flex flex-col gap-4 md:mb-9 mb-6">
+                        class="text-[#666666] font-base font-normal text-[16px] leading-[150%] tracking-[0.015em] flex flex-col gap-4 md:mb-11 mb-6">
                         <li class="flex gap-4 items-start">
-                            <img src="<?php echo SITE_URL ?>/assets/icons/svg/location.svg" alt="Location" class="mt-1 shrink-0">
-                            <span class="flex-1 lg:pr-6">
+                            <img src="<?php echo SITE_URL ?>/assets/icons/svg/location.svg" alt="Location" class="mt-1">
+                            <span class="flex-1 lg:pr-8">
                                 Address: Mosil lubricants Pvt.Ltd. Plot no. A-791/3, MIDC, Kopar-Khairane, Navi Mumbai -
                                 400710, Maharashtra, India.
                             </span>
                         </li>
                         <li class="flex gap-4 items-center">
-                            <img src="<?php echo SITE_URL ?>/assets/icons/svg/contact.svg" alt="Phone" class="shrink-0">
+                            <img src="<?php echo SITE_URL ?>/assets/icons/svg/contact.svg" alt="Phone">
                             <a href="tel:+919619234158" class="hover:text-main-green transition-colors">+91
                                 9619234158</a>
                         </li>
                         <li class="flex gap-4 items-center">
-                            <img src="<?php echo SITE_URL ?>/assets/icons/svg/email.svg" alt="Email" class="shrink-0">
+                            <img src="<?php echo SITE_URL ?>/assets/icons/svg/email.svg" alt="Email">
                             <a href="mailto:enquiry@mosil.com"
                                 class="hover:text-main-green transition-colors">enquiry@mosil.com</a>
                         </li>
@@ -346,15 +310,15 @@ $careerPositions = function_exists('getCareerPosition') ? getCareerPosition() : 
 
                     <ul
                         class="flex gap-4 items-center [&_li]:w-[42px] [&_li]:h-[42px] [&_li]:p-[9px] [&_li]:rounded-full [&_li]:flex [&_li]:items-center [&_li]:justify-center [&_li]:bg-main-green [&_li]:transition-transform [&_li]:duration-300 [&_li:hover]:scale-110">
-                        <li><a href="https://twitter.com/mosil_lubricants" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src="<?php echo SITE_URL ?>/assets/icons/svg/x.svg" alt="X"></a></li>
-                        <li><a href="https://www.facebook.com/mosil.lubricants" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><img src="<?php echo SITE_URL ?>/assets/icons/svg/facebook.svg"
+                        <li><a href="#"><img src="<?php echo SITE_URL ?>/assets/icons/svg/x.svg" alt="X"></a></li>
+                        <li><a href="#"><img src="<?php echo SITE_URL ?>/assets/icons/svg/facebook.svg"
                                     alt="Facebook"></a></li>
-                        <li><a href="https://www.instagram.com/mosil_lubricants/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img
+                        <li><a href="https://www.instagram.com/mosil_lubricants/"><img
                                     src="<?php echo SITE_URL ?>/assets/icons/svg/instagram.svg" alt="Instagram"></a>
                         </li>
-                        <li><a href="https://www.youtube.com/channel/UCsF6u2xWg5B2ustpCDLB1yw" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img
+                        <li><a href="https://www.youtube.com/channel/UCsF6u2xWg5B2ustpCDLB1yw"><img
                                     src="<?php echo SITE_URL ?>/assets/icons/svg/youtube.svg" alt="YouTube"></a></li>
-                        <li><a href="https://www.linkedin.com/company/mosil-lubricants-private-limited/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><img
+                        <li><a href="https://www.linkedin.com/company/mosil-lubricants-private-limited/"><img
                                     src="<?php echo SITE_URL ?>/assets/icons/svg/linkedin.svg" alt="LinkedIn"></a></li>
                     </ul>
                 </div>
@@ -364,141 +328,104 @@ $careerPositions = function_exists('getCareerPosition') ? getCareerPosition() : 
     </div>
 </section>
 
-<!-- Integrated Careers & Culture Section -->
-<section id="careers-section" class="bg-[#F6F8F6] border-y border-[#E6ECE6] py-12 md:py-20">
-    <div class="container px-4 lg:px-0">
-        <div class="py-3.5 mb-6 md:mb-8">
-            <span
-                class="text-[#666666] font-base font-normal text-[10px] leading-[120%] tracking-[0.08em] uppercase md:text-[12px] mb-1 block">
-                Careers at MOSIL
-            </span>
-            <div class="border-b-2 border-primary pb-1.5 flex flex-col md:flex-row md:items-end md:justify-between gap-2">
-                <h2
-                    class="text-[#1A3B1B] font-base font-normal text-[24px] leading-[135%] capitalize md:text-[40px] md:leading-[120%]">
-                    Build your future with us
-                </h2>
-                <p class="text-[#575757] text-[14px] md:text-[15px]">
-                    Join a people-first specialty lubrication innovator.
-                </p>
+<!-- Career Form Section -->
+<section class="w-full bg-white">
+    <div class="relative grid grid-cols-1 md:grid-cols-2 place-items-end bg-[#FAFAFA] z-0 px-4 md:px-0 pt-4 md:pt-0">
+        <div class="md:order-1 order-2 md:py-[52px] md:pr-[30px] h-full w-full md:px-4 py-10 xl:w-[652px] relative">
+            <div class="absolute inset-0 -z-10 flex items-center justify-center pointer-events-none">
+                <img src="<?php echo SITE_URL; ?>/assets/images/ui/Vector.png" class="w-full h-full object-contain"
+                    alt="" loading="lazy" />
             </div>
+            <div class="py-3.5">
+                <span class="text-[#666666] font-normal text-xs leading-[120%] tracking-[0.015em] uppercase">
+                    Got the Fire?
+                </span>
+                <div class="border-b-2 border-primary pb-1">
+                    <h2
+                        class="text-[#1A3B1B] font-base font-normal text-[24px] leading-[135%] tracking-[0.015em] capitalize md:text-[40px] md:leading-[120%] md:tracking-normal md:overflow-hidden md:text-ellipsis md:whitespace-nowrap">
+                        Fuel Your Future With Us!
+                    </h2>
+                </div>
+            </div>
+            <form id="careerForm" method="POST" enctype="multipart/form-data"
+                data-url="<?php echo SITE_URL; ?>/ajax/career.php"
+                class="grid grid-cols-1 md:grid-cols-2 md:gap-4 gap-4 md:py-6 text-[#757575] font-helvetica font-normal text-[20px] leading-[140%] tracking-[0.01em] pt-4 md:pt-6"
+                novalidate>
+
+                <div class="flex flex-col">
+                    <input type="text" name="name" placeholder="Name" required
+                        class="flex w-full px-4 py-3 items-center rounded-[4px] border border-[#DEDEDE] bg-[#FFF] placeholder:text-[#757575] focus:outline-none focus:border-main-green transition-colors">
+                </div>
+
+                <div class="flex flex-col relative min-w-[240px] flex-1">
+                    <div class="relative w-full">
+                        <select name="position" id="positionSelect" required
+                            class="appearance-none flex w-full px-4 py-3 items-center rounded-[4px] border border-[#DEDEDE] bg-[#FFF] text-[#757575] focus:outline-none focus:border-main-green cursor-pointer transition-colors">
+                            <option value="" disabled selected>Position</option>
+                            <?php foreach ($positions as $position): ?>
+                                <option value="<?= htmlspecialchars($position['position']) ?>" class="text-black">
+                                    <?= htmlspecialchars($position['position']) ?>
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
+                        <div
+                            class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-400">
+                            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 9l-7 7-7-7">
+                                </path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col">
+                    <input type="tel" name="mobile" placeholder="+91 Phone" required
+                        class="flex w-full px-4 py-3 items-center rounded-[4px] border border-[#DEDEDE] bg-[#FFF] placeholder:text-[#757575] focus:outline-none focus:border-main-green transition-colors">
+                </div>
+
+                <div class="flex flex-col">
+                    <input type="email" name="email" placeholder="Email" required
+                        class="flex w-full px-4 py-3 items-center rounded-[4px] border border-[#DEDEDE] bg-[#FFF] placeholder:text-[#757575] focus:outline-none focus:border-main-green transition-colors">
+                </div>
+
+                <div class="flex flex-col">
+                    <input type="text" name="city" placeholder="City" required
+                        class="flex w-full px-4 py-3 items-center rounded-[4px] border border-[#DEDEDE] bg-[#FFF] placeholder:text-[#757575] focus:outline-none focus:border-main-green transition-colors">
+                </div>
+
+                <div class="flex flex-col">
+                    <input type="text" name="pincode" placeholder="Pincode" required
+                        class="flex w-full px-4 py-3 items-center rounded-[4px] border border-[#DEDEDE] bg-[#FFF] placeholder:text-[#757575] focus:outline-none focus:border-main-green transition-colors">
+                </div>
+
+                <div class="md:col-span-2 relative flex flex-col">
+                    <input type="file" id="upload" name="resume" class="hidden" accept=".pdf,.doc,.docx">
+                    <label for="upload" id="fileLabel"
+                        class="w-full p-3 flex justify-between items-center cursor-pointer text-[#757575] bg-[#FFF] rounded-[4px] border border-[#DEDEDE] transition-colors">
+                        <span>Upload</span> <img src="<?php echo SITE_URL ?>/assets/icons/svg/upload.svg" width="24"
+                            height="24" />
+                    </label>
+                </div>
+
+                <div id="formResponse"
+                    class="md:col-span-2 hidden rounded-md p-4 mb-2 text-center text-sm font-semibold"></div>
+
+                <button type="submit" id="careerSubmitBtn"
+                    class="md:col-span-2 bg-main-green text-white font-normal text-[16px] leading-[150%] tracking-[0.24px] md:font-bold md:text-[20px] md:leading-[135%] md:tracking-[0.2px] disabled:bg-main-green/50 disabled:cursor-not-allowed h-[60px] rounded-full text-center cursor-pointer btn-gradient-hover">
+                    Send
+                </button>
+            </form>
         </div>
 
-        <div class="bg-white rounded-2xl border border-[#E2E8E2] shadow-[0_18px_45px_rgba(26,59,27,0.06)] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
-            <!-- Left Panel: Culture, Open Roles & Direct Apply CTA -->
-            <div class="lg:col-span-7 p-6 sm:p-8 lg:p-12 flex flex-col justify-between gap-8">
-                <div class="space-y-6">
-                    <div class="space-y-3">
-                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/20 text-[#1A3B1B] text-xs font-semibold tracking-wide">
-                            <span class="w-1.5 h-1.5 rounded-full bg-[#1A3B1B]"></span>
-                            We're Growing Across Engineering &amp; Operations
-                        </span>
-                        <h3 class="text-[#1A3B1B] text-[22px] md:text-[28px] font-bold leading-[130%]">
-                            Got the fire? Fuel your career in tribology, R&amp;D, and industrial growth.
-                        </h3>
-                        <p class="text-[#575757] text-[15px] md:text-[16px] leading-[160%]">
-                            At MOSIL, people come first. Work alongside application engineers and tribology specialists in an environment built around continuous learning, thoughtful leave policies, and meaningful impact across global industries.
-                        </p>
-                    </div>
-
-                    <!-- Culture Highlights -->
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-                        <div class="p-4 rounded-xl bg-[#F8FAF8] border border-[#E8EFE8]">
-                            <div class="w-9 h-9 rounded-lg bg-[#1A3B1B] text-primary flex items-center justify-center mb-2.5">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/>
-                                </svg>
-                            </div>
-                            <h4 class="text-sm font-bold text-[#1A3B1B]">NABL R&amp;D Lab</h4>
-                            <p class="text-xs text-[#666666] mt-1 leading-relaxed">Hands-on formulation &amp; TriboIntel™ testing.</p>
-                        </div>
-
-                        <div class="p-4 rounded-xl bg-[#F8FAF8] border border-[#E8EFE8]">
-                            <div class="w-9 h-9 rounded-lg bg-[#1A3B1B] text-primary flex items-center justify-center mb-2.5">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
-                                </svg>
-                            </div>
-                            <h4 class="text-sm font-bold text-[#1A3B1B]">Learning &amp; Growth</h4>
-                            <p class="text-xs text-[#666666] mt-1 leading-relaxed">Mentorship, upskilling, and clear ownership.</p>
-                        </div>
-
-                        <div class="p-4 rounded-xl bg-[#F8FAF8] border border-[#E8EFE8]">
-                            <div class="w-9 h-9 rounded-lg bg-[#1A3B1B] text-primary flex items-center justify-center mb-2.5">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
-                                </svg>
-                            </div>
-                            <h4 class="text-sm font-bold text-[#1A3B1B]">People-First Culture</h4>
-                            <p class="text-xs text-[#666666] mt-1 leading-relaxed">Supportive teams and genuine well-being.</p>
-                        </div>
-                    </div>
-
-                    <!-- Active Roles / Focus Areas -->
-                    <div class="space-y-2.5">
-                        <div class="flex items-center justify-between">
-                            <span class="text-xs font-bold uppercase tracking-wider text-[#575757]">
-                                <?php echo !empty($careerPositions) ? 'Current Open Positions' : 'Key Talent Areas'; ?>
-                            </span>
-                            <span class="text-xs text-[#757575]">Click to apply on our Careers portal</span>
-                        </div>
-                        <div class="flex flex-wrap gap-2">
-                            <?php if (!empty($careerPositions)): ?>
-                                <?php foreach ($careerPositions as $pos): ?>
-                                    <a href="<?php echo SITE_URL; ?>/careers?position=<?php echo urlencode($pos['position']); ?>#careerForm"
-                                        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium bg-[#F4F7F4] text-[#1A3B1B] border border-[#D8E2D8] hover:bg-[#1A3B1B] hover:text-white hover:border-[#1A3B1B] transition-all">
-                                        <span><?php echo htmlspecialchars($pos['position']); ?></span>
-                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-                                        </svg>
-                                    </a>
-                                <?php endforeach; ?>
-                            <?php else: ?>
-                                <?php foreach (['R&D & Formulation', 'Application Engineering', 'Sales & Business Development', 'Quality & Lab Operations'] as $dept): ?>
-                                    <a href="<?php echo SITE_URL; ?>/careers#careerForm"
-                                        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium bg-[#F4F7F4] text-[#1A3B1B] border border-[#D8E2D8] hover:bg-[#1A3B1B] hover:text-white hover:border-[#1A3B1B] transition-all">
-                                        <span><?php echo htmlspecialchars($dept); ?></span>
-                                    </a>
-                                <?php endforeach; ?>
-                            <?php endif; ?>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Actions -->
-                <div class="pt-4 border-t border-[#ECECEC] flex flex-col sm:flex-row sm:items-center gap-3.5">
-                    <a href="<?php echo SITE_URL; ?>/careers"
-                        class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-[#1A3B1B] text-white font-semibold text-sm md:text-base hover:bg-[#132c14] shadow-md hover:shadow-lg transition-all">
-                        <span>Explore Careers &amp; Apply</span>
-                        <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
-                        </svg>
-                    </a>
-                    <a href="mailto:<?php echo htmlspecialchars(defined('CAREER_EMAIL') ? CAREER_EMAIL : 'resume@mosil.com'); ?>?subject=Career%20Application%20-%20MOSIL"
-                        class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full border border-[#1A3B1B]/30 text-[#1A3B1B] font-semibold text-sm hover:bg-[#1A3B1B]/5 transition-all">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-                        </svg>
-                        <span>Email Resume: <?php echo htmlspecialchars(defined('CAREER_EMAIL') ? CAREER_EMAIL : 'resume@mosil.com'); ?></span>
-                    </a>
-                </div>
-            </div>
-
-            <!-- Right Panel: Visual Showcase -->
-            <div class="lg:col-span-5 relative min-h-[280px] lg:min-h-full bg-[#1A3B1B] overflow-hidden group">
-                <img src="<?php echo SITE_URL; ?>/assets/images/ui/work-with-us_v2.png"
-                    alt="MOSIL team working in a specialized lubrication lab"
-                    class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy">
-                <div class="absolute inset-0 bg-gradient-to-t from-[#0D2010]/85 via-[#0D2010]/20 to-transparent"></div>
-                <div class="absolute bottom-5 left-5 right-5 p-4 rounded-xl bg-white/10 backdrop-blur-md border border-white/20 text-white">
-                    <div class="text-[11px] uppercase tracking-widest text-primary font-bold">Life at MOSIL</div>
-                    <p class="text-sm text-white/95 mt-1 leading-snug">
-                        40+ years of engineering excellence across Navi Mumbai &amp; Palghar manufacturing facilities.
-                    </p>
-                </div>
-            </div>
+        <div class="md:order-2 order-1 w-full h-full min-h-[237px] lg:min-h-[575px] relative">
+            <img src="<?php echo SITE_URL ?>/assets/images/ui/contact.jpg" alt="MOSIL Team"
+                class="absolute inset-0 w-full h-full object-cover">
         </div>
     </div>
 </section>
+<script src="<?php echo SITE_URL; ?>/assets/js/careers.js" defer></script>
+
 <section>
     <div class="container">
         <div class="py-3.5">
