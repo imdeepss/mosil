@@ -9,7 +9,7 @@
         </div>
 
         <div
-            class="grid flex-1 gap-10 grid-cols-1 sm:grid-cols-2 lg:grid-cols-[80px_80px_220px_1fr] lg:gap-8 xl:grid-cols-[97px_88px_260px_1fr] xl:gap-[60px]">
+            class="grid flex-1 gap-10 grid-cols-1 sm:grid-cols-2 lg:grid-cols-[115px_80px_220px_1fr] lg:gap-8 xl:grid-cols-[120px_88px_260px_1fr] xl:gap-[60px]">
 
             <div class="flex flex-col">
                 <h2
@@ -29,6 +29,8 @@
                             class="hover:text-primary transition-colors">Disclaimer</a></li>
                     <li><a href="<?php echo SITE_URL; ?>/privacy-policy"
                             class="hover:text-primary transition-colors">Privacy Policy</a></li>
+                    <li><a href="<?php echo SITE_URL; ?>/disposal-policy"
+                            class="hover:text-primary transition-colors">Disposal Policy</a></li>
                 </ul>
             </div>
 

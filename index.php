@@ -29,6 +29,7 @@ $allowed_pages = [
     'careers',
     'contact',
     'privacy-policy',
+    'disposal-policy',
     'industry-category',
     'product-category',
     'blog-detail',

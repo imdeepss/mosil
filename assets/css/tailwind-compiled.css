@@ -5308,8 +5308,8 @@
     .lg\:grid-cols-12 {
       grid-template-columns: repeat(12, minmax(0, 1fr));
     }
-    .lg\:grid-cols-\[80px_80px_220px_1fr\] {
-      grid-template-columns: 80px 80px 220px 1fr;
+    .lg\:grid-cols-\[115px_80px_220px_1fr\] {
+      grid-template-columns: 115px 80px 220px 1fr;
     }
     .lg\:flex-row {
       flex-direction: row;
@@ -5379,8 +5379,8 @@
     .xl\:w-\[652px\] {
       width: 652px;
     }
-    .xl\:grid-cols-\[97px_88px_260px_1fr\] {
-      grid-template-columns: 97px 88px 260px 1fr;
+    .xl\:grid-cols-\[120px_88px_260px_1fr\] {
+      grid-template-columns: 120px 88px 260px 1fr;
     }
     .xl\:gap-1\.5 {
       gap: calc(var(--spacing) * 1.5);
