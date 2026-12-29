@@ -516,13 +516,13 @@ $lubricationItems = [
             <?php } ?>
         </div>
 
-        <div class="mt-8 md:mt-10 flex justify-center md:justify-start">
+        <div class="mt-8 md:mt-10 flex justify-center">
             <button type="button"
                 class="open-global-contact-modal inline-flex items-center gap-2.5 h-[48px] px-8 bg-main-green text-white font-semibold text-[15px] md:text-[16px] leading-[150%] rounded-full border-2 border-main-green hover:bg-[#132c14] shadow-md hover:shadow-lg transition-all cursor-pointer button-hover-vertical"
                 data-modal-eyebrow="How We Help"
-                data-modal-title="Talk to an Expert"
+                data-modal-title="Connect with a Lubrication Expert"
                 data-subject="Consultation Request - Quadra Approach">
-                <span>Talk to Expert</span>
+                <span>Connect with a Lubrication Expert</span>
                 <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                 </svg>
