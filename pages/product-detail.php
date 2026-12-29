@@ -267,11 +267,14 @@ function parseTableString($str)
                     </div>
                 </div>
 
-                <div class="flex items-center gap-2 justify-start pt-4">
-                    <!-- <button type="button"
-                        class="openEnquiryModal h-[48px] px-10 bg-main-green text-white text-center font-normal text-[16px] leading-[150%] rounded-full border-2 border-main-green transition-colors cursor-pointer button-hover-vertical">
-                        Enquire Now
-                    </button> -->
+                <div class="flex flex-wrap items-center gap-3 justify-start pt-4">
+                    <button type="button"
+                        class="open-global-contact-modal h-[48px] px-10 bg-main-green text-white text-center font-normal text-[16px] leading-[150%] rounded-full border-2 border-main-green transition-colors cursor-pointer button-hover-vertical"
+                        data-modal-eyebrow="Get Sample"
+                        data-modal-title="Request a Sample"
+                        data-subject="<?= htmlspecialchars('Sample Request: ' . ($product['name'] ?? 'Product')) ?>">
+                        Get Sample
+                    </button>
                     <button type="button"
                         class="openEnquiryModal h-[48px] px-10 text-main-green bg-white border-2 border-main-green text-center font-normal text-[16px] leading-[150%] rounded-full transition-colors cursor-pointer button-hover-vertical">
                         Get TDS

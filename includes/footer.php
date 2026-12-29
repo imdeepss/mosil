@@ -162,11 +162,11 @@ endif; ?>
             </div>
             <div class="bg-white px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
                 <div class="mb-6">
-                    <span
+                    <span id="globalContactModalEyebrow"
                         class="text-[#666666] font-base font-normal text-[12px] tracking-[0.015em] uppercase block mb-1">
                         Contact Us
                     </span>
-                    <h3 class="text-[#1A3B1B] font-base font-bold text-[24px] leading-[135%] capitalize">
+                    <h3 id="globalContactModalTitle" class="text-[#1A3B1B] font-base font-bold text-[24px] leading-[135%] capitalize">
                         Get in touch
                     </h3>
                 </div>

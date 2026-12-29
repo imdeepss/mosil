@@ -585,6 +585,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const globalBackdrop = document.getElementById("globalContactBackdrop");
   const stickyBtn = document.querySelector(".mosil-contact-sticky");
   const globalForm = document.getElementById("globalContactForm");
+  const globalModalEyebrow = document.getElementById("globalContactModalEyebrow");
+  const globalModalTitle = document.getElementById("globalContactModalTitle");
+  const defaultModalEyebrow = globalModalEyebrow ? globalModalEyebrow.textContent.trim() : "Contact Us";
+  const defaultModalTitle = globalModalTitle ? globalModalTitle.textContent.trim() : "Get in touch";
 
   function toggleGlobalModal(show) {
     if (!globalModal) return;
@@ -604,6 +608,27 @@ document.addEventListener("DOMContentLoaded", () => {
     openGlobalBtns.forEach((btn) => {
       btn.addEventListener("click", (e) => {
         e.preventDefault();
+        if (globalModalEyebrow) {
+          globalModalEyebrow.textContent = btn.dataset.modalEyebrow || defaultModalEyebrow;
+        }
+        if (globalModalTitle) {
+          globalModalTitle.textContent = btn.dataset.modalTitle || defaultModalTitle;
+        }
+        if (globalForm) {
+          const subjectInput = globalForm.querySelector('[name="subject"]');
+          if (subjectInput) {
+            if (btn.dataset.subject) {
+              subjectInput.value = btn.dataset.subject;
+              subjectInput.dataset.prefilled = "1";
+              subjectInput.classList.remove("input-error");
+              const errorMsg = subjectInput.parentElement ? subjectInput.parentElement.querySelector(".error-text") : null;
+              if (errorMsg) errorMsg.classList.add("hidden");
+            } else if (subjectInput.dataset.prefilled === "1") {
+              subjectInput.value = "";
+              delete subjectInput.dataset.prefilled;
+            }
+          }
+        }
         toggleGlobalModal(true);
       });
     });
