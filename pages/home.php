@@ -479,7 +479,7 @@ $lubricationItems = [
             <div class="border-b-2 border-white pb-1">
                 <h2
                     class="text-[#1A3B1B] font-base font-normal text-[24px] leading-[135%] tracking-[0.015em] capitalize md:text-[40px] md:leading-[120%] md:tracking-normal md:overflow-hidden md:text-ellipsis md:whitespace-nowrap">
-                    Four angles of every lubrication decision
+                    Our Quadra Approach
                 </h2>
             </div>
         </div>
