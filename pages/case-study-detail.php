@@ -8,7 +8,7 @@ if (!$caseStudy) {
     $metaDescription = 'Requested case study could not be found.';
     include __DIR__ . '/../includes/header.php';
 ?>
-    <section class="min-h-[60vh] flex items-center justify-center bg-[#F7FAF7] py-20 px-4">
+    <section class="min-h-[65vh] flex items-center justify-center bg-[#F7FAF7] pt-[136px] pb-20 px-4">
         <div class="max-w-xl w-full bg-white rounded-3xl p-10 text-center shadow-sm border border-[#1A3B1B]/10">
             <div class="w-16 h-16 mx-auto mb-5 rounded-2xl bg-[#F4C300]/20 text-[#1A3B1B] flex items-center justify-center">
                 <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -410,19 +410,19 @@ include __DIR__ . '/../includes/header.php';
 </style>
 
 <!-- Scroll Reading Progress Bar -->
-<div id="cs-reading-progress-wrap" class="fixed top-0 left-0 right-0 z-50 h-1 bg-transparent pointer-events-none">
+<div id="cs-reading-progress-wrap" class="fixed top-0 left-0 right-0 z-[60] h-[3px] bg-transparent pointer-events-none">
     <div id="cs-reading-progress" class="cs-progress-bar h-full w-full bg-[#F4C300]"></div>
 </div>
 
 <!-- 1. PREMIUM HERO SECTION -->
-<section class="relative overflow-hidden bg-gradient-to-br from-[#0B1E0D] via-[#132E16] to-[#1A3B1B] text-white pt-8 pb-12 sm:pt-10 sm:pb-16 lg:pt-12 lg:pb-20">
+<section class="relative overflow-hidden bg-gradient-to-br from-[#0B1E0D] via-[#132E16] to-[#1A3B1B] text-white pt-[128px] pb-9 sm:pt-[132px] sm:pb-10 lg:pt-[136px] lg:pb-10">
     <!-- Subtle architectural glow & grid pattern -->
     <div class="pointer-events-none absolute inset-0 opacity-20" style="background-image: radial-gradient(circle at 82% 20%, rgba(244, 195, 0, 0.35), transparent 45%), radial-gradient(circle at 10% 80%, rgba(169, 200, 171, 0.25), transparent 42%);"></div>
     <div class="pointer-events-none absolute inset-0 opacity-[0.04]" style="background-image: linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px); background-size: 48px 48px;"></div>
 
     <div class="container relative z-10 mx-auto px-4 lg:px-0">
         <!-- Breadcrumb -->
-        <nav class="mb-6 sm:mb-8 flex flex-wrap items-center gap-2 text-xs sm:text-sm text-white/70" aria-label="Breadcrumb">
+        <nav class="mb-5 sm:mb-6 flex flex-wrap items-center gap-2 text-xs sm:text-sm text-white/70" aria-label="Breadcrumb">
             <a href="<?php echo SITE_URL; ?>/" class="hover:text-[#F4C300] transition-colors">Home</a>
             <span class="text-white/40">/</span>
             <a href="<?php echo SITE_URL; ?>/case-studies" class="hover:text-[#F4C300] transition-colors">Case Studies</a>
@@ -537,7 +537,7 @@ include __DIR__ . '/../includes/header.php';
 
         <!-- Bottom Metadata Specification Strip -->
         <?php if (!empty($heroSpecs)): ?>
-            <div class="mt-10 sm:mt-12 rounded-2xl border border-white/15 bg-white/[0.07] backdrop-blur-md p-4 sm:p-6">
+            <div class="mt-8 sm:mt-9 rounded-2xl border border-white/15 bg-white/[0.07] backdrop-blur-md p-4 sm:p-5">
                 <div class="grid <?php echo $heroSpecGridClass; ?> gap-5 sm:gap-6">
                     <?php foreach ($heroSpecs as $index => $spec): ?>
                         <div class="flex items-start gap-3 <?php echo $index > 0 ? 'lg:border-l lg:border-white/15 lg:pl-6' : ''; ?>">
