@@ -36,10 +36,16 @@ if (!function_exists('csPlain')) {
      */
     function csPlain($raw)
     {
-        $text = strip_tags((string)$raw);
+        $prepared = (string)$raw;
+        $prepared = preg_replace('/<(strong|b)\b[^>]*>(.*?)<\/\1>\s*(?=[A-Za-z0-9])/is', '$2: ', $prepared);
+        $prepared = preg_replace('/<(br|\/p|\/div|\/li|\/h[1-6])\b[^>]*>/i', ' ', $prepared);
+        $text = strip_tags($prepared);
         $text = html_entity_decode($text, ENT_QUOTES | ENT_HTML5, 'UTF-8');
         $text = html_entity_decode($text, ENT_QUOTES | ENT_HTML5, 'UTF-8');
         $text = preg_replace('/\x{00A0}/u', ' ', $text);
+        $text = preg_replace('/(?<=[a-z]{4})(?=[A-Z][a-z]{3})/u', ': ', $text);
+        $text = preg_replace('/\.(?=[A-Z][a-z])/u', '. ', $text);
+        $text = preg_replace('/:(?=\s*:)/u', '', $text);
         return trim(preg_replace('/\s+/u', ' ', $text));
     }
 }
@@ -116,10 +122,12 @@ if (!function_exists('csExtractPoints')) {
                 }
             }
         } else {
-            $normalized = preg_replace('/<(br|\/p|\/div|\/li|\/h[1-6])\b[^>]*>/i', "\n", $html);
+            $normalized = preg_replace('/<(strong|b)\b[^>]*>(.*?)<\/\1>\s*(?=[A-Za-z0-9])/is', '$2: ', $html);
+            $normalized = preg_replace('/<(br|\/p|\/div|\/li|\/h[1-6])\b[^>]*>/i', "\n", $normalized);
             $decoded = html_entity_decode(strip_tags($normalized), ENT_QUOTES | ENT_HTML5, 'UTF-8');
             $decoded = html_entity_decode($decoded, ENT_QUOTES | ENT_HTML5, 'UTF-8');
             $decoded = preg_replace('/\x{00A0}/u', ' ', $decoded);
+            $decoded = preg_replace('/(?<=[a-z]{4})(?=[A-Z][a-z]{3})/u', ': ', $decoded);
             $lines = preg_split('/[\r\n•●▪]+/u', $decoded);
 
             foreach ($lines as $line) {
@@ -180,18 +188,29 @@ if (!function_exists('csBuildKeyMetrics')) {
      */
     function csBuildKeyMetrics($resultHtml, $benefitsHtml)
     {
-        $candidates = array_merge(
-            csExtractPoints($resultHtml, 6),
-            csExtractPoints($benefitsHtml, 6)
-        );
-        $candidates = array_values(array_unique($candidates));
+        $resultCandidates = array_map(function ($t) {
+            return ['text' => $t, 'source' => 'Key Outcome'];
+        }, csExtractPoints($resultHtml, 6));
+        $benefitCandidates = array_map(function ($t) {
+            return ['text' => $t, 'source' => 'Operational Benefit'];
+        }, csExtractPoints($benefitsHtml, 6));
+
+        $seen = [];
+        $candidates = [];
+        foreach (array_merge($resultCandidates, $benefitCandidates) as $row) {
+            if (!isset($seen[$row['text']])) {
+                $seen[$row['text']] = true;
+                $candidates[] = $row;
+            }
+        }
 
         $metrics = [];
         $usedTexts = [];
         $iconOrder = ['gauge', 'trending', 'shield', 'clock'];
 
         // Pass 1: Extract quantitative KPI statements when present in DB records.
-        foreach ($candidates as $text) {
+        foreach ($candidates as $row) {
+            $text = $row['text'];
             if (count($metrics) >= 4) {
                 break;
             }
@@ -199,25 +218,27 @@ if (!function_exists('csBuildKeyMetrics')) {
             if (preg_match('/((?:[₹$€]\s*)?\d[\d,\.]*(?:\s*(?:\+|%|x|X|times|hrs?|hours?|days?|months?|years?|lakhs?|cr|k))(?:\s*(?:more|less|fewer|higher|longer|reduction|savings?|improvement))?|\d+\s*°[CF])/iu', $plainText, $m)) {
                 $value = trim($m[1]);
                 $label = trim(str_replace($m[0], '', $plainText));
-                $label = trim($label, " \t\n\r\0\x0B:-.,—");
+                $label = trim($label, " \t\n\r\0\x0B:-.,—()");
                 if ($label === '') {
                     $label = $plainText;
                 }
-                if (mb_strlen($label) > 85) {
-                    $label = rtrim(mb_substr($label, 0, 82)) . '...';
+                if (mb_strlen($label) > 90) {
+                    $label = rtrim(mb_substr($label, 0, 87)) . '...';
                 }
                 $metrics[] = [
+                    'eyebrow' => '',
                     'value' => $value,
                     'label' => $label,
                     'icon' => $iconOrder[count($metrics) % count($iconOrder)],
-                    'is_numeric' => true,
+                    'mode' => 'numeric',
                 ];
                 $usedTexts[$text] = true;
             }
         }
 
-        // Pass 2: Fill remaining slots (up to 3 total if qualitative) directly from remaining result/benefit points.
-        foreach ($candidates as $text) {
+        // Pass 2: Fill remaining qualitative cards without awkward word-slicing or duplicate text.
+        foreach ($candidates as $row) {
+            $text = $row['text'];
             if (count($metrics) >= 4 || (count($metrics) >= 3 && !empty($usedTexts))) {
                 break;
             }
@@ -227,31 +248,31 @@ if (!function_exists('csBuildKeyMetrics')) {
 
             if (strpos($text, ';') !== false) {
                 [$head, $tail] = array_pad(explode(';', $text, 2), 2, '');
-                $value = trim($head);
-                $label = trim($tail);
-            } else {
-                $words = preg_split('/\s+/u', trim($text));
-                if (count($words) > 4) {
-                    $value = implode(' ', array_slice($words, 0, 3));
-                    $label = trim($text);
-                } else {
-                    $value = trim($text);
-                    $label = 'Verified field performance gain';
+                $head = trim($head);
+                $tail = trim($tail);
+                if ($head !== '' && $tail !== '' && mb_strlen($head) <= 55) {
+                    $metrics[] = [
+                        'eyebrow' => '',
+                        'value' => $head,
+                        'label' => mb_strlen($tail) > 95 ? rtrim(mb_substr($tail, 0, 92)) . '...' : $tail,
+                        'icon' => $iconOrder[count($metrics) % count($iconOrder)],
+                        'mode' => 'paired',
+                    ];
+                    $usedTexts[$text] = true;
+                    continue;
                 }
             }
 
-            if (mb_strlen($value) > 42) {
-                $value = rtrim(mb_substr($value, 0, 39)) . '...';
+            $cleanStatement = trim(str_replace(';', ': ', $text));
+            if (mb_strlen($cleanStatement) > 105) {
+                $cleanStatement = rtrim(mb_substr($cleanStatement, 0, 102)) . '...';
             }
-            if (mb_strlen($label) > 95) {
-                $label = rtrim(mb_substr($label, 0, 92)) . '...';
-            }
-
             $metrics[] = [
-                'value' => $value,
-                'label' => $label !== '' ? $label : $value,
+                'eyebrow' => $row['source'],
+                'value' => '',
+                'label' => $cleanStatement,
                 'icon' => $iconOrder[count($metrics) % count($iconOrder)],
-                'is_numeric' => false,
+                'mode' => 'statement',
             ];
             $usedTexts[$text] = true;
         }
@@ -827,10 +848,20 @@ include __DIR__ . '/../includes/header.php';
             <div class="grid <?php echo $metricGridClass; ?> gap-4 sm:gap-6">
                 <?php foreach ($keyMetrics as $metric): ?>
                     <div class="flex flex-col justify-between rounded-2xl border border-white/15 bg-white/[0.06] backdrop-blur-sm p-6 hover:bg-white/[0.09] transition-colors">
-                        <div class="flex items-start justify-between gap-3 mb-4">
-                            <div class="text-xl sm:text-2xl lg:text-[26px] font-bold leading-tight text-[#F4C300]">
-                                <?php echo htmlspecialchars($metric['value'], ENT_QUOTES, 'UTF-8'); ?>
-                            </div>
+                        <div class="flex items-start justify-between gap-3 mb-3.5">
+                            <?php if ($metric['mode'] === 'numeric'): ?>
+                                <div class="text-2xl sm:text-3xl font-bold leading-tight text-[#F4C300]">
+                                    <?php echo htmlspecialchars($metric['value'], ENT_QUOTES, 'UTF-8'); ?>
+                                </div>
+                            <?php elseif ($metric['mode'] === 'paired'): ?>
+                                <div class="text-base sm:text-lg font-bold leading-snug text-[#F4C300]">
+                                    <?php echo htmlspecialchars($metric['value'], ENT_QUOTES, 'UTF-8'); ?>
+                                </div>
+                            <?php else: ?>
+                                <span class="inline-flex items-center rounded-full bg-[#F4C300]/15 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#F4C300] border border-[#F4C300]/25">
+                                    <?php echo htmlspecialchars($metric['eyebrow'], ENT_QUOTES, 'UTF-8'); ?>
+                                </span>
+                            <?php endif; ?>
                             <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-white/90">
                                 <?php if ($metric['icon'] === 'gauge'): ?>
                                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -851,7 +882,7 @@ include __DIR__ . '/../includes/header.php';
                                 <?php endif; ?>
                             </div>
                         </div>
-                        <p class="text-sm leading-relaxed text-[#E3ECE3]">
+                        <p class="<?php echo $metric['mode'] === 'statement' ? 'text-base font-semibold leading-snug text-white' : 'text-sm leading-relaxed text-[#E3ECE3]'; ?>">
                             <?php echo htmlspecialchars($metric['label'], ENT_QUOTES, 'UTF-8'); ?>
                         </p>
                     </div>

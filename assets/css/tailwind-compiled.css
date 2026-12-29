@@ -3085,6 +3085,10 @@
     --tw-tracking: 0.012em;
     letter-spacing: 0.012em;
   }
+  .tracking-\[0\.14em\] {
+    --tw-tracking: 0.14em;
+    letter-spacing: 0.14em;
+  }
   .tracking-\[0\.015em\] {
     --tw-tracking: 0.015em;
     letter-spacing: 0.015em;
@@ -5586,9 +5590,6 @@
     }
     .lg\:pl-6 {
       padding-left: calc(var(--spacing) * 6);
-    }
-    .lg\:text-\[26px\] {
-      font-size: 26px;
     }
     .lg\:text-\[44px\] {
       font-size: 44px;
