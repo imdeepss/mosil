@@ -1791,6 +1791,9 @@
   .border-\[\#DEDEDE\] {
     border-color: #DEDEDE;
   }
+  .border-\[\#E2E2E2\] {
+    border-color: #E2E2E2;
+  }
   .border-\[\#E5E5E5\] {
     border-color: #E5E5E5;
   }
@@ -4293,6 +4296,9 @@
     }
     .sm\:w-2\/5 {
       width: calc(2 / 5 * 100%);
+    }
+    .sm\:w-auto {
+      width: auto;
     }
     .sm\:w-full {
       width: 100%;

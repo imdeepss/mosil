@@ -8,27 +8,17 @@ $positions = getCareerPosition();
 <section class="h-[100px] sticky top-0 z-10 bg-white"></section>
 
 <section class="container">
-    <div class="flex items-center justify-between flex-wrap gap-3 py-6">
-        <nav
-            class="flex items-center breadcrumbs gap-1 text-[14px] md:text-[16px] leading-[150%] tracking-[0.015em] capitalize flex-wrap">
-            <a href="<?php echo SITE_URL; ?>/" class="text-[#A3A3A3] font-light">Home</a>
-            <span>
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-                    <path d="M7.5 4.16683L13.3333 10.0002L7.5 15.8335" stroke="#A3A3A3" stroke-width="2"
-                        stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-            </span>
-            <a href="<?php echo SITE_URL; ?>/contact" class="text-[#575757] font-bold">Contact Us</a>
-        </nav>
-
-        <button type="button" id="scrollToCareerBtn"
-            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#1A3B1B] text-white text-xs md:text-sm font-semibold hover:bg-[#132c14] shadow-sm hover:shadow-md transition-all cursor-pointer">
-            <span>Looking for a job? Apply for Job</span>
-            <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
+    <nav
+        class="flex items-center breadcrumbs gap-1 text-[14px] md:text-[16px] leading-[150%] tracking-[0.015em] capitalize flex-wrap py-6">
+        <a href="<?php echo SITE_URL; ?>/" class="text-[#A3A3A3] font-light">Home</a>
+        <span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path d="M7.5 4.16683L13.3333 10.0002L7.5 15.8335" stroke="#A3A3A3" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" />
             </svg>
-        </button>
-    </div>
+        </span>
+        <a href="<?php echo SITE_URL; ?>/contact" class="text-[#575757] font-bold">Contact Us</a>
+    </nav>
     <div class="flex flex-col md:flex-row flex-col-reverse items-stretch -mx-4">
         <div
             class="md:py-6 md:px-12 px-4 py-4 flex flex-col md:gap-6 gap-4 bg-[#F5F5F5] relative z-0 flex-1 md:pb-6 pb-7">
@@ -112,6 +102,19 @@ $positions = getCareerPosition();
                     </button>
                 </div>
             </form>
+
+            <div class="pt-3 border-t border-[#E2E2E2] flex flex-col sm:flex-row items-center justify-between gap-3">
+                <span class="text-sm text-[#575757] font-medium">
+                    Looking for a job at MOSIL?
+                </span>
+                <button type="button" id="scrollToCareerBtn"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full border-2 border-main-green bg-white text-main-green text-sm font-bold hover:bg-main-green hover:text-white transition-all cursor-pointer">
+                    <span>Apply for Job</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
+                    </svg>
+                </button>
+            </div>
 
             <script>
                 document.addEventListener('DOMContentLoaded', () => {
