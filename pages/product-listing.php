@@ -4,22 +4,42 @@
 $categorySlug = isset($_GET['category']) ? $_GET['category'] : '';
 $type = isset($_GET['type']) ? $_GET['type'] : 'industry'; // 'industry' or 'product'
 
-// Fetch category name from database
+if (!function_exists('plCleanText')) {
+    /**
+     * Decode stored HTML entities (including &nbsp;) and normalize whitespace cleanly.
+     */
+    function plCleanText($raw)
+    {
+        $text = strip_tags((string)$raw);
+        $text = html_entity_decode($text, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        $text = html_entity_decode($text, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        $text = preg_replace('/\x{00A0}/u', ' ', $text);
+        return trim(preg_replace('/\s+/u', ' ', $text));
+    }
+}
+
+// Fetch category details from database
 $categoryDetails = getCategoryDetailsBySlug($categorySlug);
 $metaDescription = '';
+$categoryDesc = '';
+$categoryImage = '';
+
 if ($categoryDetails) {
-    $categoryName = $categoryDetails['mcat_name'];
-    $pageTitle = !empty($categoryDetails['meta_title']) ? $categoryDetails['meta_title'] : $categoryName . ' - Products';
-    $metaDescription = !empty($categoryDetails['meta_description']) ? $categoryDetails['meta_description'] : '';
+    $categoryName = plCleanText($categoryDetails['mcat_name'] ?? '');
+    $categoryDesc = plCleanText($categoryDetails['mcat_desc'] ?? '');
+    $categoryImage = trim((string)($categoryDetails['mcat_image'] ?? ''));
+    $rawMetaDesc = plCleanText($categoryDetails['meta_description'] ?? '');
+    $metaDescription = $rawMetaDesc;
+    $pageTitle = !empty($categoryDetails['meta_title'])
+        ? plCleanText($categoryDetails['meta_title'])
+        : $categoryName . ($type === 'product' ? ' - Products | MOSIL' : ' - Industry Solutions | MOSIL');
 } else {
     $categoryName = ucwords(str_replace('-', ' ', $categorySlug));
     if (empty($categoryName)) {
         $categoryName = 'All Products';
     }
-    $pageTitle = $categoryName . ' - Products';
+    $pageTitle = $categoryName . ' - Products | MOSIL';
 }
-
-
 
 // Breadcrumb Logic
 $parentLink = SITE_URL . '/product-finder';
@@ -33,35 +53,159 @@ if ($type === 'product') {
     $categoryLabel = 'Industry Categories';
 }
 
-
 $productInfo = getProductsByCategorySlug($categorySlug);
 $subCategories = getSubCategoriesByMainCategory($categorySlug);
+$totalFoundCount = (int)($productInfo['total_found'] ?? 0);
+$subCategoryCount = is_array($subCategories) ? count($subCategories) : 0;
 
+// Hero copy & image mapping (shared across both Product & Industry routes)
+$heroFallbackDesktop = ($type === 'product')
+    ? SITE_URL . '/assets/images/banners/banner-v2-indu.png'
+    : SITE_URL . '/assets/images/banners/product-listing.png';
+$heroFallbackMobile = ($type === 'product')
+    ? SITE_URL . '/assets/images/banners/banner-v2-indu-mb.png'
+    : SITE_URL . '/assets/images/banners/mb-product-listing.png';
+
+$heroPrimaryImage = $categoryImage !== ''
+    ? SITE_URL . '/assets/uploads/main-category/' . rawurlencode(ltrim(basename($categoryImage), '/'))
+    : $heroFallbackDesktop;
+
+// Accent phrase for two-tone headline: "<CategoryName>: <GoldTagline>"
+$heroTagline = $categoryDesc !== ''
+    ? $categoryDesc
+    : ($type === 'industry'
+        ? 'performance multiplied for demanding industrial operations.'
+        : 'specialty formulations engineered for lasting reliability.');
+
+// Concise subheadline: use DB meta_description when meaningful, otherwise synthesize from live counts
+$bannerLeadCopy = ($metaDescription !== '' && strcasecmp($metaDescription, $categoryName) !== 0)
+    ? $metaDescription
+    : ($type === 'industry'
+        ? 'Specialty lubrication solutions engineered for higher uptime, extended equipment life, and lower total cost in ' . strtolower($categoryName) . ' operations.'
+        : 'Explore ' . ($totalFoundCount > 0 ? $totalFoundCount . ' ' : '') . 'specialty ' . strtolower($categoryName) . ' formulations' . ($subCategoryCount > 0 ? ' across ' . $subCategoryCount . ' specialized series' : '') . ' engineered to protect critical assets and maximize productivity.');
+
+$heroProofLine = ($type === 'industry')
+    ? 'Proven in demanding ' . strtolower($categoryName) . ' environments.'
+    : 'Proven across high-load industrial applications.';
 
 ?>
-<!-- Hero Section -->
-<section class="relative w-full h-[748px] md:h-[480px] overflow-hidden">
-    <div class="container relative z-20 flex items-end justify-start w-full h-full pb-4 md:pb-10">
-        <h2
-            class="text-white font-base font-normal text-[32px] md:text-[48px] leading-[120%] tracking-normal capitalize">
-            <?php echo $categoryName; ?>
-        </h2>
+<!-- Dynamic Editorial Hero Banner (Consistent for Product & Industry Pages) -->
+<section class="relative w-full overflow-hidden bg-[#102812] text-white min-h-[430px] lg:min-h-[460px] flex items-stretch">
+    <!-- Background Image Layer (Positioned cleanly on right half on desktop) -->
+    <div class="absolute inset-0 z-0 pointer-events-none">
+        <img
+            src="<?php echo htmlspecialchars($heroPrimaryImage, ENT_QUOTES, 'UTF-8'); ?>"
+            alt="<?php echo htmlspecialchars($categoryName, ENT_QUOTES, 'UTF-8'); ?>"
+            onerror="this.onerror=null; this.src='<?php echo htmlspecialchars($heroFallbackDesktop, ENT_QUOTES, 'UTF-8'); ?>';"
+            class="hidden md:block absolute right-0 top-0 h-full w-full lg:w-[62%] object-cover object-center"
+            fetchpriority="high">
+        <img
+            src="<?php echo htmlspecialchars($heroPrimaryImage, ENT_QUOTES, 'UTF-8'); ?>"
+            alt="<?php echo htmlspecialchars($categoryName, ENT_QUOTES, 'UTF-8'); ?>"
+            onerror="this.onerror=null; this.src='<?php echo htmlspecialchars($heroFallbackMobile, ENT_QUOTES, 'UTF-8'); ?>';"
+            class="block md:hidden w-full h-full object-cover object-center opacity-50"
+            fetchpriority="high">
+
+        <!-- Seamless Dark Forest Green Editorial Fade -->
+        <div class="hidden md:block absolute inset-0"
+             style="background: linear-gradient(90deg, #102812 0%, #102812 40%, rgba(16, 40, 18, 0.90) 54%, rgba(16, 40, 18, 0.42) 76%, rgba(16, 40, 18, 0.18) 100%);"></div>
+        <div class="md:hidden absolute inset-0"
+             style="background: linear-gradient(180deg, rgba(16, 40, 18, 0.88) 0%, rgba(16, 40, 18, 0.82) 60%, rgba(16, 40, 18, 0.94) 100%);"></div>
+        <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0B1C0C]/75 to-transparent"></div>
     </div>
-    <div class="absolute inset-0 z-0 w-full h-full">
-        <?php if ($type === 'product'): ?>
-            <img src="<?php echo SITE_URL; ?>/assets/images/banners/banner-v2-indu.png" alt="Product Finder Desktop"
-                class="hidden md:block w-full h-full object-cover object-[50%_75%]" fetchpriority="high">
 
-            <img src="<?php echo SITE_URL; ?>/assets/images/banners/banner-v2-indu-mb.png" alt="Product Finder Mobile"
-                class="block md:hidden w-full h-full object-cover object-center" fetchpriority="high">
-        <?php else: ?>
-            <!-- Dynamic banner image could go here based on category -->
-            <img src="<?php echo SITE_URL; ?>/assets/images/banners/product-listing.png" alt="Product Listing Desktop"
-                class="hidden md:block w-full h-full object-cover object-[50%_75%]" fetchpriority="high">
+    <!-- Foreground Content Grid -->
+    <div class="container relative z-10 w-full flex flex-col justify-between pt-[118px] pb-8 sm:pt-[124px] sm:pb-10 lg:pt-[128px] lg:pb-10">
+        <div>
+            <!-- Banner Breadcrumb -->
+            <nav class="mb-4 sm:mb-5 flex flex-wrap items-center gap-1.5 text-[12px] sm:text-[13px] text-white/75" aria-label="Banner Breadcrumb">
+                <a href="<?php echo SITE_URL; ?>/" class="hover:text-[#F4C300] transition-colors">Home</a>
+                <span class="text-white/40">&rsaquo;</span>
+                <a href="<?php echo htmlspecialchars($categoryLink, ENT_QUOTES, 'UTF-8'); ?>" class="hover:text-[#F4C300] transition-colors">
+                    <?php echo htmlspecialchars($categoryLabel, ENT_QUOTES, 'UTF-8'); ?>
+                </a>
+                <span class="text-white/40">&rsaquo;</span>
+                <span class="text-white font-semibold"><?php echo htmlspecialchars($categoryName, ENT_QUOTES, 'UTF-8'); ?></span>
+            </nav>
 
-            <img src="<?php echo SITE_URL; ?>/assets/images/banners/mb-product-listing.png" alt="Product Listing Mobile"
-                class="block md:hidden w-full h-full object-cover object-center" fetchpriority="high">
-        <?php endif; ?>
+            <!-- Main Left Narrative Column -->
+            <div class="max-w-2xl">
+                <h1 class="font-bold text-[28px] sm:text-[36px] lg:text-[42px] leading-[1.14] tracking-[-0.015em] text-white">
+                    <?php echo htmlspecialchars($categoryName, ENT_QUOTES, 'UTF-8'); ?>:
+                    <span class="text-[#F4C300] font-bold block sm:inline mt-1 sm:mt-0">
+                        <?php echo htmlspecialchars($heroTagline, ENT_QUOTES, 'UTF-8'); ?>
+                    </span>
+                </h1>
+
+                <p class="mt-3.5 text-[14px] sm:text-[16px] leading-[1.55] text-[#DCE6DC] max-w-xl font-normal">
+                    <?php echo htmlspecialchars($bannerLeadCopy, ENT_QUOTES, 'UTF-8'); ?>
+                </p>
+            </div>
+        </div>
+
+        <!-- Bottom Strip: 3 Trust/Dynamic Pillars Left + Proof Badge Right -->
+        <div class="mt-8 pt-5 border-t border-white/15 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <!-- 3 Dynamic Engineering Pillars -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-0 max-w-2xl w-full">
+                <!-- Pillar 1: Product Range / Reliability -->
+                <div class="flex items-center gap-3 sm:pr-5 sm:border-r sm:border-white/20">
+                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/30 bg-white/5 text-white">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M7 17l9.2-9.2M17 17V7H7" />
+                        </svg>
+                    </span>
+                    <div class="text-xs sm:text-[13px] leading-snug">
+                        <div class="font-bold text-white">
+                            <?php echo $totalFoundCount > 0 ? $totalFoundCount . ' Proven Formulations' : 'Higher Equipment'; ?>
+                        </div>
+                        <div class="text-white/75">
+                            <?php echo $totalFoundCount > 0 ? 'Higher equipment reliability' : 'Reliability &amp; uptime'; ?>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pillar 2: Sub-category Series / Maintenance -->
+                <div class="flex items-center gap-3 sm:px-5 sm:border-r sm:border-white/20">
+                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/30 bg-white/5 text-white">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                    </span>
+                    <div class="text-xs sm:text-[13px] leading-snug">
+                        <div class="font-bold text-white">
+                            <?php echo $subCategoryCount > 0 ? $subCategoryCount . ' Application Series' : 'Lower maintenance cost'; ?>
+                        </div>
+                        <div class="text-white/75">
+                            <?php echo $subCategoryCount > 0 ? 'Lower maintenance cost' : 'Extended service intervals'; ?>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pillar 3: Uptime & Productivity -->
+                <div class="flex items-center gap-3 sm:pl-5">
+                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/30 bg-white/5 text-white">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </span>
+                    <div class="text-xs sm:text-[13px] leading-snug">
+                        <div class="font-bold text-white">More uptime</div>
+                        <div class="text-white/75">and productivity</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Dynamic Proof Callout Box -->
+            <div class="self-start lg:self-end bg-[#0B1B0C]/85 backdrop-blur-xs border-l-2 border-[#F4C300] px-4 py-3 rounded-r-[4px] max-w-xs shrink-0">
+                <p class="text-[12px] sm:text-[13px] leading-snug text-white/90">
+                    <?php echo htmlspecialchars($heroProofLine, ENT_QUOTES, 'UTF-8'); ?>
+                </p>
+                <p class="mt-1 text-[12px] sm:text-[13px] font-bold text-[#F4C300]">
+                    MOSIL = Performance Multiplied.
+                </p>
+            </div>
+        </div>
     </div>
 </section>
 
