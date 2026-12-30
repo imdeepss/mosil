@@ -418,10 +418,10 @@ $metaDescription = csEscape(cleanText($introSummary ?: $challengePlain, 155));
 </div>
 
 <!-- 1. ARCHITECTURAL MONOGRAPH MASTHEAD -->
-<section class="bg-[#1A3B1B] text-white pt-[124px] pb-10 sm:pt-[130px] sm:pb-12 lg:pt-[136px] lg:pb-14">
-    <div class="container">
-        <!-- Breadcrumb matching MOSIL Newsroom style -->
-        <nav class="mb-6 flex items-center gap-1.5 text-[13px] md:text-[14px] text-white/65 flex-wrap" aria-label="Breadcrumb">
+<section class="bg-[#1A3B1B] text-white pt-[136px] pb-14 sm:pt-[144px] sm:pb-16 lg:pt-[152px] lg:pb-20 border-b-[3px] border-[#F4C300]">
+    <div class="w-full max-w-[1220px] mx-auto px-5 sm:px-8 lg:px-12">
+        <!-- Breadcrumb -->
+        <nav class="mb-7 sm:mb-8 flex items-center gap-2 text-[13px] text-white/65 flex-wrap" aria-label="Breadcrumb">
             <a href="<?php echo SITE_URL; ?>/" class="hover:text-white transition-colors font-light">Home</a>
             <span class="text-white/35">/</span>
             <a href="<?php echo SITE_URL; ?>/newsroom" class="hover:text-white transition-colors font-light">Newsroom</a>
@@ -431,47 +431,31 @@ $metaDescription = csEscape(cleanText($introSummary ?: $challengePlain, 155));
             <span class="text-[#F4C300] font-normal line-clamp-1 max-w-[260px] sm:max-w-lg"><?php echo htmlspecialchars($titleRaw, ENT_QUOTES, 'UTF-8'); ?></span>
         </nav>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
             <!-- Left Editorial Header (7/12) -->
             <div class="lg:col-span-7">
                 <!-- Typographic Category Eyebrow -->
-                <div class="flex flex-wrap items-center gap-3 text-[11px] sm:text-xs font-bold uppercase tracking-[0.16em] text-[#F4C300] mb-3.5">
-                    <span class="inline-block w-6 h-[2px] bg-[#F4C300]"></span>
+                <div class="flex flex-wrap items-center gap-3 text-[11px] sm:text-xs font-bold uppercase tracking-[0.16em] text-[#F4C300] mb-4">
+                    <span class="inline-block w-7 h-[2px] bg-[#F4C300]"></span>
                     <span><?php echo htmlspecialchars($industryRaw !== '' ? $industryRaw : 'Technical Field Report', ENT_QUOTES, 'UTF-8'); ?></span>
                     <span class="text-white/35 font-normal">·</span>
                     <span class="text-white/75 font-normal normal-case tracking-normal"><?php echo $readMinutes; ?> min read</span>
                 </div>
 
                 <!-- Title -->
-                <h1 class="text-[28px] sm:text-[36px] lg:text-[44px] font-bold leading-[1.14] tracking-[-0.015em] text-white">
+                <h1 class="text-[30px] sm:text-[38px] lg:text-[46px] font-bold leading-[1.15] tracking-[-0.015em] text-white">
                     <?php echo htmlspecialchars($titleRaw, ENT_QUOTES, 'UTF-8'); ?>
                 </h1>
 
                 <!-- Concise Summary Lead -->
                 <?php if ($introSummary !== ''): ?>
-                    <p class="mt-4 text-[15px] sm:text-[17px] leading-[1.6] text-white/80 font-light max-w-2xl">
+                    <p class="mt-5 text-[15px] sm:text-[17px] leading-[1.68] text-white/80 font-light max-w-xl">
                         <?php echo htmlspecialchars($introSummary, ENT_QUOTES, 'UTF-8'); ?>
                     </p>
                 <?php endif; ?>
 
-                <!-- Ruled Specification Strip (Typographic, Zero Card Clutter) -->
-                <?php if (!empty($heroSpecs)): ?>
-                    <dl class="mt-7 py-5 border-y border-white/15 grid <?php echo $heroSpecGridClass; ?> gap-x-6 gap-y-4">
-                        <?php foreach ($heroSpecs as $idx => $spec): ?>
-                            <div class="<?php echo $idx > 0 ? 'lg:border-l lg:border-white/15 lg:pl-6' : ''; ?>">
-                                <dt class="text-[10px] font-bold uppercase tracking-[0.14em] text-white/55">
-                                    <?php echo htmlspecialchars($spec['label'], ENT_QUOTES, 'UTF-8'); ?>
-                                </dt>
-                                <dd class="mt-1 text-sm sm:text-[15px] font-bold text-white leading-snug">
-                                    <?php echo htmlspecialchars($spec['value'], ENT_QUOTES, 'UTF-8'); ?>
-                                </dd>
-                            </div>
-                        <?php endforeach; ?>
-                    </dl>
-                <?php endif; ?>
-
                 <!-- Primary Actions -->
-                <div class="mt-7 flex flex-wrap items-center gap-5 cs-no-print">
+                <div class="mt-8 flex flex-wrap items-center gap-6 cs-no-print">
                     <button
                         type="button"
                         class="open-global-contact-modal inline-flex items-center gap-2.5 rounded-full bg-[#F4C300] px-7 py-3.5 text-sm font-bold text-[#1A3B1B] hover:bg-[#F9DC6B] transition-colors cursor-pointer"
@@ -507,17 +491,17 @@ $metaDescription = csEscape(cleanText($introSummary ?: $challengePlain, 155));
                 </div>
             </div>
 
-            <!-- Right Gallery Plate Image (5/12) — Clean white frame prevents studio cutouts from clashing with dark overlays -->
+            <!-- Right Gallery Plate Image (5/12) -->
             <div class="lg:col-span-5">
-                <figure class="bg-white p-2.5 sm:p-3 rounded-[4px] shadow-xl">
-                    <div class="aspect-[4/3] w-full overflow-hidden bg-[#F5F5F5] rounded-[2px]">
+                <figure class="bg-white p-3 sm:p-4 rounded-[6px] shadow-2xl">
+                    <div class="aspect-[4/3] w-full overflow-hidden bg-[#F7F8F7] rounded-[3px]">
                         <img
                             src="<?php echo htmlspecialchars($heroImageUrl, ENT_QUOTES, 'UTF-8'); ?>"
                             alt="<?php echo htmlspecialchars($titleRaw, ENT_QUOTES, 'UTF-8'); ?>"
                             class="w-full h-full object-cover" />
                     </div>
                     <?php if ($equipmentRaw !== '' || $createdFormatted !== ''): ?>
-                        <figcaption class="pt-2.5 pb-0.5 px-1 flex items-center justify-between gap-3 border-t border-[#EAECEA] mt-2.5 text-xs text-[#666666]">
+                        <figcaption class="pt-3 pb-0.5 px-1 flex items-center justify-between gap-3 border-t border-[#EAECEA] mt-3 text-xs text-[#666666]">
                             <span class="font-medium text-[#1C1C1C] truncate">
                                 <?php echo htmlspecialchars($equipmentRaw !== '' ? $equipmentRaw : $titleRaw, ENT_QUOTES, 'UTF-8'); ?>
                             </span>
@@ -529,29 +513,45 @@ $metaDescription = csEscape(cleanText($introSummary ?: $challengePlain, 155));
                 </figure>
             </div>
         </div>
+
+        <!-- Ruled Specification Strip anchored cleanly below hero visual -->
+        <?php if (!empty($heroSpecs)): ?>
+            <dl class="mt-12 sm:mt-14 pt-7 border-t border-white/15 grid <?php echo $heroSpecGridClass; ?> gap-x-8 gap-y-5">
+                <?php foreach ($heroSpecs as $idx => $spec): ?>
+                    <div class="<?php echo $idx > 0 ? 'lg:border-l lg:border-white/15 lg:pl-8' : ''; ?>">
+                        <dt class="text-[10px] font-bold uppercase tracking-[0.14em] text-white/55">
+                            <?php echo htmlspecialchars($spec['label'], ENT_QUOTES, 'UTF-8'); ?>
+                        </dt>
+                        <dd class="mt-1.5 text-sm sm:text-[15px] font-bold text-white leading-snug">
+                            <?php echo htmlspecialchars($spec['value'], ENT_QUOTES, 'UTF-8'); ?>
+                        </dd>
+                    </div>
+                <?php endforeach; ?>
+            </dl>
+        <?php endif; ?>
     </div>
 </section>
 
-<!-- 2. EDITORIAL TECHNICAL NARRATIVE (TWO-TRACK READING LAYOUT) -->
-<section class="bg-white py-12 sm:py-16 lg:py-20">
-    <div class="container">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+<!-- 2. EDITORIAL TECHNICAL NARRATIVE (GENEROUS TWO-TRACK READING LAYOUT) -->
+<section class="bg-white py-16 sm:py-20 lg:py-24">
+    <div class="w-full max-w-[1220px] mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             <!-- Left Sticky Summary Rail (4/12) -->
-            <aside class="lg:col-span-4 lg:sticky lg:top-[124px] space-y-6 order-2 lg:order-1">
+            <aside class="lg:col-span-4 lg:sticky lg:top-[132px] space-y-7 order-2 lg:order-1">
                 <?php if ($isShortProductSolution): ?>
                     <!-- Recommended Formulation Anchor -->
-                    <div class="bg-[#FEF9E6] border-l-4 border-[#F4C300] p-6 rounded-r-[4px]">
+                    <div class="bg-[#FEF9E6] border-l-4 border-[#F4C300] p-7 rounded-r-[4px]">
                         <div class="text-[10px] font-bold uppercase tracking-[0.16em] text-[#666666]">MOSIL Product Applied</div>
-                        <div class="mt-1.5 text-2xl font-bold text-[#1A3B1B] tracking-tight">
+                        <div class="mt-2 text-2xl font-bold text-[#1A3B1B] tracking-tight">
                             <?php echo htmlspecialchars($solutionPlain, ENT_QUOTES, 'UTF-8'); ?>
                         </div>
                         <?php if ($applicationRaw !== '' || $equipmentRaw !== ''): ?>
-                            <p class="mt-2 text-xs leading-relaxed text-[#575757]">
+                            <p class="mt-2.5 text-xs leading-relaxed text-[#575757]">
                                 Specified for <?php echo htmlspecialchars(implode(' · ', array_filter([$applicationRaw, $equipmentRaw])), ENT_QUOTES, 'UTF-8'); ?>.
                             </p>
                         <?php endif; ?>
                         <a href="<?php echo SITE_URL; ?>/product-finder?search=<?php echo urlencode($productSearchQuery); ?>"
-                           class="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-[#1A3B1B] border-b-2 border-[#F4C300] pb-0.5 hover:opacity-80 transition-opacity cs-no-print">
+                           class="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-[#1A3B1B] border-b-2 border-[#F4C300] pb-0.5 hover:opacity-80 transition-opacity cs-no-print">
                             <span>View in Product Catalogue</span>
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
@@ -561,23 +561,23 @@ $metaDescription = csEscape(cleanText($introSummary ?: $challengePlain, 155));
                 <?php endif; ?>
 
                 <!-- Action & Document Box -->
-                <div class="bg-[#FAFAFA] border border-[#DEDEDE] rounded-[4px] p-6 cs-no-print">
+                <div class="bg-[#FAFAFA] border border-[#E2E5E2] rounded-[4px] p-7 cs-no-print">
                     <div class="text-[10px] font-bold uppercase tracking-[0.16em] text-[#757575] mb-2">Engineering Support</div>
                     <h2 class="text-lg font-bold text-[#1A3B1B] leading-snug">Evaluate This Solution for Your Plant</h2>
-                    <p class="mt-2 text-sm leading-relaxed text-[#666666]">
+                    <p class="mt-2.5 text-sm leading-relaxed text-[#666666]">
                         Request product datasheets, trial quantities, or an application audit tailored to your equipment.
                     </p>
 
                     <button
                         type="button"
-                        class="open-global-contact-modal mt-5 w-full rounded-full bg-[#1A3B1B] px-5 py-3 text-sm font-bold text-white hover:bg-[#30442C] transition-colors cursor-pointer"
+                        class="open-global-contact-modal mt-6 w-full rounded-full bg-[#1A3B1B] px-5 py-3.5 text-sm font-bold text-white hover:bg-[#30442C] transition-colors cursor-pointer"
                         data-modal-eyebrow="GET THIS RESULT"
                         data-modal-title="Book a Performance Audit"
                         data-subject="Case Study Inquiry: <?php echo htmlspecialchars($titleRaw, ENT_QUOTES, 'UTF-8'); ?>">
                         Book a Performance Audit
                     </button>
 
-                    <div class="mt-4 pt-4 border-t border-[#DEDEDE] grid grid-cols-2 divide-x divide-[#DEDEDE] text-center text-xs font-bold text-[#1A3B1B]">
+                    <div class="mt-5 pt-5 border-t border-[#E2E5E2] grid grid-cols-2 divide-x divide-[#E2E5E2] text-center text-xs font-bold text-[#1A3B1B]">
                         <a
                             href="<?php echo htmlspecialchars($whatsAppUrl, ENT_QUOTES, 'UTF-8'); ?>"
                             target="_blank"
@@ -607,13 +607,13 @@ $metaDescription = csEscape(cleanText($introSummary ?: $challengePlain, 155));
                 </div>
             </aside>
 
-            <!-- Right Editorial Narrative Track (8/12) -->
-            <div class="lg:col-span-8 space-y-12 order-1 lg:order-2">
+            <!-- Right Editorial Narrative Track (8/12 with comfortable ~68ch reading width) -->
+            <div class="lg:col-span-8 max-w-[68ch] space-y-14 sm:space-y-16 order-1 lg:order-2">
                 <!-- Chapter 01: Introduction / Application Context -->
                 <?php if (!empty($caseStudy['introduction'])): ?>
                     <div>
-                        <span class="block text-[11px] font-bold uppercase tracking-[0.14em] text-[#666666] mb-1">01 · Application Context</span>
-                        <div class="border-b-2 border-[#F4C300] pb-2 mb-5">
+                        <span class="block text-[11px] font-bold uppercase tracking-[0.14em] text-[#666666] mb-1.5">01 · Application Context</span>
+                        <div class="border-b-2 border-[#F4C300] pb-2.5 mb-6">
                             <h2 class="text-2xl sm:text-[32px] font-normal text-[#1A3B1B] leading-[1.2]">Project Background</h2>
                         </div>
                         <div class="cs-prose text-[15px] sm:text-base">
@@ -625,16 +625,16 @@ $metaDescription = csEscape(cleanText($introSummary ?: $challengePlain, 155));
                 <!-- Chapter 02: Operating Challenge & Expectation -->
                 <?php if (!empty($challengePoints) || !empty($expectationPoints)): ?>
                     <div>
-                        <span class="block text-[11px] font-bold uppercase tracking-[0.14em] text-[#666666] mb-1">02 · Failure Analysis</span>
-                        <div class="border-b-2 border-[#F4C300] pb-2 mb-5">
+                        <span class="block text-[11px] font-bold uppercase tracking-[0.14em] text-[#666666] mb-1.5">02 · Failure Analysis</span>
+                        <div class="border-b-2 border-[#F4C300] pb-2.5 mb-6">
                             <h2 class="text-2xl sm:text-[32px] font-normal text-[#1A3B1B] leading-[1.2]">The Operating Challenge</h2>
                         </div>
 
                         <?php if (!empty($challengePoints)): ?>
-                            <ul class="space-y-3.5 text-[15px] sm:text-base leading-relaxed text-[#2E2E2E]">
+                            <ul class="space-y-4 text-[15px] sm:text-base leading-[1.7] text-[#2E2E2E]">
                                 <?php foreach ($challengePoints as $point): ?>
-                                    <li class="flex items-start gap-3">
-                                        <span class="mt-[10px] w-2.5 h-[2px] shrink-0 bg-[#1A3B1B]"></span>
+                                    <li class="flex items-start gap-3.5">
+                                        <span class="mt-[11px] w-2.5 h-[2px] shrink-0 bg-[#1A3B1B]"></span>
                                         <span><?php echo csFormatBullet($point); ?></span>
                                     </li>
                                 <?php endforeach; ?>
@@ -642,11 +642,11 @@ $metaDescription = csEscape(cleanText($introSummary ?: $challengePlain, 155));
                         <?php endif; ?>
 
                         <?php if (!empty($expectationPoints)): ?>
-                            <div class="mt-6 bg-[#FAFAFA] border-l-[3px] border-[#1A3B1B] p-5 sm:p-6">
-                                <div class="text-xs font-bold uppercase tracking-[0.12em] text-[#1A3B1B] mb-3">Customer Performance Expectations</div>
-                                <ul class="space-y-2 text-sm sm:text-[15px] leading-relaxed text-[#4B4D4B]">
+                            <div class="mt-8 bg-[#FAFAFA] border-l-[3px] border-[#1A3B1B] p-6 sm:p-7">
+                                <div class="text-xs font-bold uppercase tracking-[0.12em] text-[#1A3B1B] mb-3.5">Customer Performance Expectations</div>
+                                <ul class="space-y-2.5 text-sm sm:text-[15px] leading-[1.65] text-[#4B4D4B]">
                                     <?php foreach ($expectationPoints as $expPoint): ?>
-                                        <li class="flex items-start gap-2.5">
+                                        <li class="flex items-start gap-3">
                                             <span class="mt-2 h-1.5 w-1.5 shrink-0 bg-[#F4C300]"></span>
                                             <span><?php echo csFormatBullet($expPoint); ?></span>
                                         </li>
@@ -660,22 +660,22 @@ $metaDescription = csEscape(cleanText($introSummary ?: $challengePlain, 155));
                 <!-- Chapter 03: The MOSIL Solution & Recommendations -->
                 <?php if ($solutionPlain !== '' || !empty($recommendationPoints)): ?>
                     <div>
-                        <span class="block text-[11px] font-bold uppercase tracking-[0.14em] text-[#666666] mb-1">03 · Engineering Strategy</span>
-                        <div class="border-b-2 border-[#F4C300] pb-2 mb-5">
+                        <span class="block text-[11px] font-bold uppercase tracking-[0.14em] text-[#666666] mb-1.5">03 · Engineering Strategy</span>
+                        <div class="border-b-2 border-[#F4C300] pb-2.5 mb-6">
                             <h2 class="text-2xl sm:text-[32px] font-normal text-[#1A3B1B] leading-[1.2]">The MOSIL Solution</h2>
                         </div>
 
                         <?php if ($isShortProductSolution): ?>
-                            <p class="text-[15px] sm:text-base leading-relaxed text-[#2E2E2E]">
+                            <p class="text-[15px] sm:text-base leading-[1.75] text-[#2E2E2E]">
                                 MOSIL engineers transitioned the
                                 <?php echo $equipmentRaw !== '' ? '<strong class="font-bold text-[#1C1C1C]">' . htmlspecialchars($equipmentRaw, ENT_QUOTES, 'UTF-8') . '</strong>' : 'equipment'; ?>
                                 to <strong class="font-bold text-[#1A3B1B]"><?php echo htmlspecialchars($solutionPlain, ENT_QUOTES, 'UTF-8'); ?></strong><?php echo $applicationRaw !== '' ? ' for ' . htmlspecialchars($applicationRaw, ENT_QUOTES, 'UTF-8') : ''; ?><?php echo $industryRaw !== '' ? ' in ' . htmlspecialchars($industryRaw, ENT_QUOTES, 'UTF-8') : ''; ?>, resolving the baseline lubrication bottleneck identified during inspection.
                             </p>
                         <?php elseif (!empty($solutionPoints)): ?>
-                            <ul class="space-y-3.5 text-[15px] sm:text-base leading-relaxed text-[#2E2E2E]">
+                            <ul class="space-y-4 text-[15px] sm:text-base leading-[1.7] text-[#2E2E2E]">
                                 <?php foreach ($solutionPoints as $point): ?>
-                                    <li class="flex items-start gap-3">
-                                        <span class="mt-[10px] w-2.5 h-[2px] shrink-0 bg-[#F4C300]"></span>
+                                    <li class="flex items-start gap-3.5">
+                                        <span class="mt-[11px] w-2.5 h-[2px] shrink-0 bg-[#F4C300]"></span>
                                         <span><?php echo csFormatBullet($point); ?></span>
                                     </li>
                                 <?php endforeach; ?>
@@ -683,12 +683,12 @@ $metaDescription = csEscape(cleanText($introSummary ?: $challengePlain, 155));
                         <?php endif; ?>
 
                         <?php if (!empty($recommendationPoints)): ?>
-                            <div class="mt-6 bg-[#FEF9E6]/60 border-l-[3px] border-[#F4C300] p-5 sm:p-6">
-                                <div class="text-xs font-bold uppercase tracking-[0.12em] text-[#1A3B1B] mb-3">Application Recommendations</div>
-                                <ul class="space-y-2 text-sm sm:text-[15px] leading-relaxed text-[#2E2E2E]">
+                            <div class="mt-8 bg-[#FEF9E6]/65 border-l-[3px] border-[#F4C300] p-6 sm:p-7">
+                                <div class="text-xs font-bold uppercase tracking-[0.12em] text-[#1A3B1B] mb-3.5">Application Recommendations</div>
+                                <ul class="space-y-2.5 text-sm sm:text-[15px] leading-[1.65] text-[#2E2E2E]">
                                     <?php foreach ($recommendationPoints as $recPoint): ?>
-                                        <li class="flex items-start gap-2.5">
-                                            <span class="mt-[9px] w-2 h-[2px] shrink-0 bg-[#1A3B1B]"></span>
+                                        <li class="flex items-start gap-3">
+                                            <span class="mt-[10px] w-2 h-[2px] shrink-0 bg-[#1A3B1B]"></span>
                                             <span><?php echo csFormatBullet($recPoint); ?></span>
                                         </li>
                                     <?php endforeach; ?>
@@ -702,13 +702,13 @@ $metaDescription = csEscape(cleanText($introSummary ?: $challengePlain, 155));
     </div>
 </section>
 
-<!-- 3. VERIFIED OUTCOMES LEDGER (SOFT SAGE BAND #EAECEA) -->
+<!-- 3. VERIFIED OUTCOMES LEDGER (LIGHT AIRY SAGE BAND #F4F6F4) -->
 <?php if (!empty($keyMetrics) || !empty($resultPoints) || !empty($benefitPoints)): ?>
-    <section id="verified-outcomes" class="bg-[#EAECEA] py-12 sm:py-16 lg:py-20 border-y border-[#DEDEDE]">
-        <div class="container">
-            <div class="mb-8 sm:mb-10">
-                <span class="block text-[11px] font-bold uppercase tracking-[0.14em] text-[#666666] mb-1">Field Impact &amp; ROI</span>
-                <div class="border-b-2 border-[#F4C300] pb-2 flex flex-col md:flex-row md:items-end justify-between gap-2">
+    <section id="verified-outcomes" class="bg-[#F4F6F4] py-16 sm:py-20 lg:py-24 border-y border-[#E2E6E2]">
+        <div class="w-full max-w-[1220px] mx-auto px-5 sm:px-8 lg:px-12">
+            <div class="mb-10 sm:mb-12">
+                <span class="block text-[11px] font-bold uppercase tracking-[0.14em] text-[#666666] mb-1.5">Field Impact &amp; ROI</span>
+                <div class="border-b-2 border-[#F4C300] pb-2.5 flex flex-col md:flex-row md:items-end justify-between gap-2">
                     <h2 class="text-2xl sm:text-[36px] font-normal text-[#1A3B1B] leading-[1.2]">
                         Verified Performance Results
                     </h2>
@@ -722,20 +722,20 @@ $metaDescription = csEscape(cleanText($introSummary ?: $challengePlain, 155));
 
             <!-- Dynamic KPI / Highlight Ledger Cards -->
             <?php if (!empty($keyMetrics)): ?>
-                <div class="grid <?php echo $metricGridClass; ?> gap-5 mb-8 sm:mb-10">
+                <div class="grid <?php echo $metricGridClass; ?> gap-6 lg:gap-7 mb-10 sm:mb-12">
                     <?php foreach ($keyMetrics as $idx => $metric): ?>
-                        <div class="bg-white border-t-[3px] border-t-[#1A3B1B] rounded-[4px] p-6 shadow-xs flex flex-col justify-between">
+                        <div class="bg-white border border-[#E2E6E2] border-t-[3px] border-t-[#1A3B1B] rounded-[4px] p-7 sm:p-8 flex flex-col justify-between">
                             <div>
                                 <?php if ($metric['mode'] === 'numeric'): ?>
-                                    <div class="text-3xl sm:text-[38px] font-bold leading-none tracking-tight text-[#1A3B1B]">
+                                    <div class="text-3xl sm:text-[40px] font-bold leading-none tracking-tight text-[#1A3B1B]">
                                         <?php echo htmlspecialchars($metric['value'], ENT_QUOTES, 'UTF-8'); ?>
                                     </div>
-                                    <div class="w-8 h-[2px] bg-[#F4C300] my-3"></div>
+                                    <div class="w-8 h-[2px] bg-[#F4C300] my-3.5"></div>
                                     <p class="text-sm leading-relaxed text-[#4B4D4B]">
                                         <?php echo htmlspecialchars($metric['label'], ENT_QUOTES, 'UTF-8'); ?>
                                     </p>
                                 <?php elseif ($metric['mode'] === 'paired'): ?>
-                                    <span class="block text-[10px] font-bold uppercase tracking-[0.14em] text-[#757575] mb-2">
+                                    <span class="block text-[10px] font-bold uppercase tracking-[0.14em] text-[#757575] mb-2.5">
                                         <?php echo htmlspecialchars(sprintf('%02d · %s', $idx + 1, $metric['eyebrow']), ENT_QUOTES, 'UTF-8'); ?>
                                     </span>
                                     <h3 class="text-lg font-bold text-[#1A3B1B] leading-snug mb-2">
@@ -745,10 +745,10 @@ $metaDescription = csEscape(cleanText($introSummary ?: $challengePlain, 155));
                                         <?php echo htmlspecialchars($metric['label'], ENT_QUOTES, 'UTF-8'); ?>
                                     </p>
                                 <?php else: ?>
-                                    <span class="block text-[10px] font-bold uppercase tracking-[0.14em] text-[#757575] mb-2">
+                                    <span class="block text-[10px] font-bold uppercase tracking-[0.14em] text-[#757575] mb-2.5">
                                         <?php echo htmlspecialchars(sprintf('%02d · %s', $idx + 1, $metric['eyebrow']), ENT_QUOTES, 'UTF-8'); ?>
                                     </span>
-                                    <p class="text-[15px] font-bold leading-snug text-[#1A3B1B]">
+                                    <p class="text-[15px] font-bold leading-relaxed text-[#1A3B1B]">
                                         <?php echo htmlspecialchars($metric['label'], ENT_QUOTES, 'UTF-8'); ?>
                                     </p>
                                 <?php endif; ?>
@@ -760,13 +760,13 @@ $metaDescription = csEscape(cleanText($introSummary ?: $challengePlain, 155));
 
             <!-- Two-Column Detailed Results & Operational Benefits Ledger -->
             <?php if (!empty($resultPoints) || !empty($benefitPoints)): ?>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
                     <?php if (!empty($resultPoints)): ?>
-                        <div class="bg-white border border-[#DEDEDE] rounded-[4px] p-6 sm:p-8">
-                            <h3 class="text-lg font-bold text-[#1A3B1B] border-b border-[#EAECEA] pb-3 mb-5">
+                        <div class="bg-white border border-[#E2E6E2] rounded-[4px] p-7 sm:p-9">
+                            <h3 class="text-lg font-bold text-[#1A3B1B] border-b border-[#EAECEA] pb-3.5 mb-6">
                                 Measured Performance Outcomes
                             </h3>
-                            <ul class="space-y-3.5 text-sm sm:text-[15px] leading-relaxed text-[#2E2E2E]">
+                            <ul class="space-y-4 text-sm sm:text-[15px] leading-[1.68] text-[#2E2E2E]">
                                 <?php foreach ($resultPoints as $point): ?>
                                     <li class="flex items-start gap-3">
                                         <span class="mt-1 flex h-4 w-4 shrink-0 items-center justify-center rounded-[2px] bg-[#1A3B1B] text-[#F4C300]">
@@ -782,11 +782,11 @@ $metaDescription = csEscape(cleanText($introSummary ?: $challengePlain, 155));
                     <?php endif; ?>
 
                     <?php if (!empty($benefitPoints)): ?>
-                        <div class="bg-white border border-[#DEDEDE] rounded-[4px] p-6 sm:p-8">
-                            <h3 class="text-lg font-bold text-[#1A3B1B] border-b border-[#EAECEA] pb-3 mb-5">
+                        <div class="bg-white border border-[#E2E6E2] rounded-[4px] p-7 sm:p-9">
+                            <h3 class="text-lg font-bold text-[#1A3B1B] border-b border-[#EAECEA] pb-3.5 mb-6">
                                 Key Value &amp; Long-Term Benefits
                             </h3>
-                            <ul class="space-y-3.5 text-sm sm:text-[15px] leading-relaxed text-[#2E2E2E]">
+                            <ul class="space-y-4 text-sm sm:text-[15px] leading-[1.68] text-[#2E2E2E]">
                                 <?php foreach ($benefitPoints as $benefit): ?>
                                     <li class="flex items-start gap-3">
                                         <span class="mt-[10px] w-2.5 h-[2px] shrink-0 bg-[#F4C300]"></span>
@@ -801,16 +801,16 @@ $metaDescription = csEscape(cleanText($introSummary ?: $challengePlain, 155));
 
             <!-- Editorial Summary Quote Strip -->
             <?php if ($quoteText !== ''): ?>
-                <div class="mt-6 bg-white border-l-4 border-[#F4C300] rounded-r-[4px] p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div class="mt-8 bg-white border border-[#E2E6E2] border-l-4 border-l-[#F4C300] rounded-r-[4px] p-7 sm:p-9 flex flex-col md:flex-row md:items-center justify-between gap-6">
                     <div class="max-w-3xl">
-                        <span class="block text-[10px] font-bold uppercase tracking-[0.16em] text-[#757575] mb-1.5">Key Takeaway</span>
+                        <span class="block text-[10px] font-bold uppercase tracking-[0.16em] text-[#757575] mb-2">Key Takeaway</span>
                         <p class="text-base sm:text-lg font-bold text-[#1A3B1B] leading-relaxed">
                             <?php echo htmlspecialchars($quoteText, ENT_QUOTES, 'UTF-8'); ?>
                         </p>
                     </div>
                     <button
                         type="button"
-                        class="open-global-contact-modal shrink-0 inline-flex items-center justify-center rounded-full bg-[#F4C300] px-6 py-3 text-sm font-bold text-[#1A3B1B] hover:bg-[#F9DC6B] transition-colors cursor-pointer cs-no-print"
+                        class="open-global-contact-modal shrink-0 inline-flex items-center justify-center rounded-full bg-[#F4C300] px-7 py-3.5 text-sm font-bold text-[#1A3B1B] hover:bg-[#F9DC6B] transition-colors cursor-pointer cs-no-print"
                         data-modal-eyebrow="GET THIS RESULT"
                         data-modal-title="Apply This Solution to Your Plant"
                         data-subject="Case Study Consultation: <?php echo htmlspecialchars($titleRaw, ENT_QUOTES, 'UTF-8'); ?>">
@@ -824,8 +824,8 @@ $metaDescription = csEscape(cleanText($introSummary ?: $challengePlain, 155));
 
 <!-- 4. EXPLORE RELEVANT CASE STUDIES (ALIGNED WITH BLOG DETAIL & CASE STUDIES LISTING) -->
 <?php if (!empty($suggestedCaseStudies)): ?>
-    <section class="w-full bg-white py-12 sm:py-16 lg:py-20 cs-no-print">
-        <div class="container">
+    <section class="w-full bg-white py-16 sm:py-20 lg:py-24 cs-no-print">
+        <div class="w-full max-w-[1220px] mx-auto px-5 sm:px-8 lg:px-12">
             <div class="py-3.5">
                 <span class="block text-[#666666] text-[10px] md:text-[12px] uppercase tracking-[0.04em] mb-1">
                     Proven Across Industries
