@@ -4,42 +4,22 @@
 $categorySlug = isset($_GET['category']) ? $_GET['category'] : '';
 $type = isset($_GET['type']) ? $_GET['type'] : 'industry'; // 'industry' or 'product'
 
-if (!function_exists('plCleanText')) {
-    /**
-     * Decode stored HTML entities (including &nbsp;) and normalize whitespace cleanly.
-     */
-    function plCleanText($raw)
-    {
-        $text = strip_tags((string)$raw);
-        $text = html_entity_decode($text, ENT_QUOTES | ENT_HTML5, 'UTF-8');
-        $text = html_entity_decode($text, ENT_QUOTES | ENT_HTML5, 'UTF-8');
-        $text = preg_replace('/\x{00A0}/u', ' ', $text);
-        return trim(preg_replace('/\s+/u', ' ', $text));
-    }
-}
-
-// Fetch category details from database
+// Fetch category name from database
 $categoryDetails = getCategoryDetailsBySlug($categorySlug);
 $metaDescription = '';
-$categoryDesc = '';
-$categoryImage = '';
-
 if ($categoryDetails) {
-    $categoryName = plCleanText($categoryDetails['mcat_name'] ?? '');
-    $categoryDesc = plCleanText($categoryDetails['mcat_desc'] ?? '');
-    $categoryImage = trim((string)($categoryDetails['mcat_image'] ?? ''));
-    $rawMetaDesc = plCleanText($categoryDetails['meta_description'] ?? '');
-    $metaDescription = $rawMetaDesc;
-    $pageTitle = !empty($categoryDetails['meta_title'])
-        ? plCleanText($categoryDetails['meta_title'])
-        : $categoryName . ($type === 'product' ? ' - Products | MOSIL' : ' - Industry Solutions | MOSIL');
+    $categoryName = $categoryDetails['mcat_name'];
+    $pageTitle = !empty($categoryDetails['meta_title']) ? $categoryDetails['meta_title'] : $categoryName . ' - Products';
+    $metaDescription = !empty($categoryDetails['meta_description']) ? $categoryDetails['meta_description'] : '';
 } else {
     $categoryName = ucwords(str_replace('-', ' ', $categorySlug));
     if (empty($categoryName)) {
         $categoryName = 'All Products';
     }
-    $pageTitle = $categoryName . ' - Products | MOSIL';
+    $pageTitle = $categoryName . ' - Products';
 }
+
+
 
 // Breadcrumb Logic
 $parentLink = SITE_URL . '/product-finder';
@@ -53,367 +33,35 @@ if ($type === 'product') {
     $categoryLabel = 'Industry Categories';
 }
 
+
 $productInfo = getProductsByCategorySlug($categorySlug);
 $subCategories = getSubCategoriesByMainCategory($categorySlug);
-$totalFoundCount = (int)($productInfo['total_found'] ?? 0);
-$subCategoryCount = is_array($subCategories) ? count($subCategories) : 0;
 
-// Dynamic panoramic industrial backdrop (wide full-color photo) + dynamic category visual card (mcat_image)
-$heroBackdropDesktop = ($type === 'product')
-    ? SITE_URL . '/assets/images/banners/product-categories.png'
-    : SITE_URL . '/assets/images/banners/product-listing.png';
-$heroBackdropMobile = ($type === 'product')
-    ? SITE_URL . '/assets/images/banners/product-categories-mb4.png'
-    : SITE_URL . '/assets/images/banners/mb-product-listing.png';
-
-$categoryShowcaseImg = $categoryImage !== ''
-    ? SITE_URL . '/assets/uploads/main-category/' . rawurlencode(ltrim(basename($categoryImage), '/'))
-    : '';
-
-// Accent phrase for two-tone headline: "<CategoryName>: <GoldTagline>"
-$heroTagline = $categoryDesc !== ''
-    ? $categoryDesc
-    : ($type === 'industry'
-        ? 'performance multiplied for demanding industrial operations.'
-        : 'specialty formulations engineered for lasting reliability.');
-
-// Concise subheadline: use DB meta_description when meaningful, otherwise synthesize from live counts
-$bannerLeadCopy = ($metaDescription !== '' && strcasecmp($metaDescription, $categoryName) !== 0)
-    ? $metaDescription
-    : ($type === 'industry'
-        ? 'Specialty lubrication solutions engineered for higher uptime, extended equipment life, and lower total cost in ' . strtolower($categoryName) . ' operations.'
-        : 'Explore ' . ($totalFoundCount > 0 ? $totalFoundCount . ' ' : '') . 'specialty ' . strtolower($categoryName) . ' formulations' . ($subCategoryCount > 0 ? ' across ' . $subCategoryCount . ' specialized series' : '') . ' engineered to protect critical assets and maximize productivity.');
-
-$heroProofLine = ($type === 'industry')
-    ? 'Proven in demanding ' . strtolower($categoryName) . ' environments.'
-    : 'Proven across high-load industrial applications.';
 
 ?>
-<!-- Dynamic Split Hero Banner (Unified for Product & Industry Pages) -->
-<section class="relative w-full overflow-hidden bg-[#1A3B1B] text-white border-b-[3px] border-[#F4C300]">
-    <!-- Full-Color Panoramic Industrial Backdrop (Crystal-clear on right, clean green fade on left) -->
-    <div class="absolute inset-0 z-0 pointer-events-none">
-        <img
-            src="<?php echo htmlspecialchars($heroBackdropDesktop, ENT_QUOTES, 'UTF-8'); ?>"
-            alt="<?php echo htmlspecialchars($categoryName, ENT_QUOTES, 'UTF-8'); ?>"
-            class="hidden md:block w-full h-full object-cover object-right"
-            fetchpriority="high">
-        <img
-            src="<?php echo htmlspecialchars($heroBackdropMobile, ENT_QUOTES, 'UTF-8'); ?>"
-            alt="<?php echo htmlspecialchars($categoryName, ENT_QUOTES, 'UTF-8'); ?>"
-            class="block md:hidden w-full h-full object-cover object-center opacity-45"
-            fetchpriority="high">
-
-        <!-- Left-only Botanical Green Fade: reaches 0% opacity by 64% so right photography renders crisp & vibrant -->
-        <div class="hidden md:block absolute inset-0"
-             style="background: linear-gradient(90deg, #1A3B1B 0%, #1A3B1B 34%, rgba(26, 59, 27, 0.90) 47%, rgba(26, 59, 27, 0.35) 58%, rgba(26, 59, 27, 0) 68%);"></div>
-        <div class="md:hidden absolute inset-0"
-             style="background: linear-gradient(180deg, rgba(26, 59, 27, 0.88) 0%, rgba(26, 59, 27, 0.78) 55%, rgba(26, 59, 27, 0.94) 100%);"></div>
+<!-- Hero Section -->
+<section class="relative w-full h-[748px] md:h-[480px] overflow-hidden">
+    <div class="container relative z-20 flex items-end justify-start w-full h-full pb-4 md:pb-10">
+        <h2
+            class="text-white font-base font-normal text-[32px] md:text-[48px] leading-[120%] tracking-normal capitalize">
+            <?php echo $categoryName; ?>
+        </h2>
     </div>
+    <div class="absolute inset-0 z-0 w-full h-full">
+        <?php if ($type === 'product'): ?>
+            <img src="<?php echo SITE_URL; ?>/assets/images/banners/banner-v2-indu.png" alt="Product Finder Desktop"
+                class="hidden md:block w-full h-full object-cover object-[50%_75%]" fetchpriority="high">
 
-    <!-- Banner Foreground Grid -->
-    <div class="container relative z-10 flex flex-col justify-between pt-[120px] pb-8 sm:pt-[126px] sm:pb-10 lg:pt-[130px] lg:pb-10 min-h-[420px] lg:min-h-[450px]">
-        <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-8">
-            <div class="max-w-2xl">
-                <!-- Editorial Breadcrumb -->
-                <nav class="mb-5 flex flex-wrap items-center gap-1.5 text-[12px] sm:text-[13px] text-white/80" aria-label="Banner Breadcrumb">
-                    <a href="<?php echo SITE_URL; ?>/" class="hover:text-[#F4C300] transition-colors">Home</a>
-                    <span class="text-white/45">&rsaquo;</span>
-                    <a href="<?php echo htmlspecialchars($categoryLink, ENT_QUOTES, 'UTF-8'); ?>" class="hover:text-[#F4C300] transition-colors">
-                        <?php echo htmlspecialchars($categoryLabel, ENT_QUOTES, 'UTF-8'); ?>
-                    </a>
-                    <span class="text-white/45">&rsaquo;</span>
-                    <span class="text-[#F4C300] font-bold"><?php echo htmlspecialchars($categoryName, ENT_QUOTES, 'UTF-8'); ?></span>
-                </nav>
+            <img src="<?php echo SITE_URL; ?>/assets/images/banners/banner-v2-indu-mb.png" alt="Product Finder Mobile"
+                class="block md:hidden w-full h-full object-cover object-center" fetchpriority="high">
+        <?php else: ?>
+            <!-- Dynamic banner image could go here based on category -->
+            <img src="<?php echo SITE_URL; ?>/assets/images/banners/product-listing.png" alt="Product Listing Desktop"
+                class="hidden md:block w-full h-full object-cover object-[50%_75%]" fetchpriority="high">
 
-                <!-- Headline + Lead Description -->
-                <h1 class="font-bold text-[28px] sm:text-[36px] lg:text-[42px] leading-[1.14] text-white">
-                    <?php echo htmlspecialchars($categoryName, ENT_QUOTES, 'UTF-8'); ?>:
-                    <span class="text-[#F4C300] block sm:inline mt-1 sm:mt-0">
-                        <?php echo htmlspecialchars($heroTagline, ENT_QUOTES, 'UTF-8'); ?>
-                    </span>
-                </h1>
-
-                <p class="mt-3.5 text-[14px] sm:text-[16px] leading-[1.6] text-white/90 max-w-xl font-normal">
-                    <?php echo htmlspecialchars($bannerLeadCopy, ENT_QUOTES, 'UTF-8'); ?>
-                </p>
-            </div>
-        </div>
-
-        <!-- Bottom Strip: 3 Ruled Trust Pillars Left + Crisp Category Visual & Proof Callout Right -->
-        <div class="mt-8 pt-5 border-t border-white/20 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-0 max-w-2xl w-full bg-[#1A3B1B]/65 md:bg-transparent backdrop-blur-[2px] md:backdrop-blur-none p-3 sm:p-0 rounded-[4px]">
-                <!-- Pillar 1 -->
-                <div class="sm:pr-6 sm:border-r sm:border-white/25">
-                    <div class="text-[18px] sm:text-[20px] font-bold text-[#F4C300] leading-tight">
-                        <?php echo $totalFoundCount > 0 ? $totalFoundCount . ' Formulations' : 'Proven Range'; ?>
-                    </div>
-                    <div class="mt-0.5 text-xs sm:text-[13px] text-white/85">
-                        Higher equipment reliability
-                    </div>
-                </div>
-
-                <!-- Pillar 2 -->
-                <div class="sm:px-6 sm:border-r sm:border-white/25">
-                    <div class="text-[18px] sm:text-[20px] font-bold text-white leading-tight">
-                        <?php echo $subCategoryCount > 0 ? $subCategoryCount . ' Application Series' : 'Lower TCO'; ?>
-                    </div>
-                    <div class="mt-0.5 text-xs sm:text-[13px] text-white/85">
-                        Reduced maintenance cost
-                    </div>
-                </div>
-
-                <!-- Pillar 3 -->
-                <div class="sm:pl-6">
-                    <div class="text-[18px] sm:text-[20px] font-bold text-white leading-tight">
-                        Since 1971
-                    </div>
-                    <div class="mt-0.5 text-xs sm:text-[13px] text-white/85">
-                        More uptime &amp; productivity
-                    </div>
-                </div>
-            </div>
-
-            <!-- Right Dynamic Category Visual + Proof Callout -->
-            <div class="self-start lg:self-end flex items-end gap-3 shrink-0">
-                <?php if ($categoryShowcaseImg !== ''): ?>
-                    <div class="hidden sm:block w-[74px] h-[90px] rounded-[4px] overflow-hidden border-2 border-[#F4C300] bg-white shadow-lg shrink-0">
-                        <img
-                            src="<?php echo htmlspecialchars($categoryShowcaseImg, ENT_QUOTES, 'UTF-8'); ?>"
-                            alt="<?php echo htmlspecialchars($categoryName, ENT_QUOTES, 'UTF-8'); ?>"
-                            onerror="this.parentElement.style.display='none';"
-                            class="w-full h-full object-cover object-center">
-                    </div>
-                <?php endif; ?>
-                <div class="bg-[#1A3B1B]/95 border-l-[3px] border-[#F4C300] px-4 py-2.5 max-w-xs shadow-lg">
-                    <p class="text-[12px] sm:text-[13px] leading-snug text-white">
-                        <?php echo htmlspecialchars($heroProofLine, ENT_QUOTES, 'UTF-8'); ?>
-                    </p>
-                    <p class="mt-0.5 text-[12px] sm:text-[13px] font-bold text-[#F4C300]">
-                        MOSIL = Performance Multiplied.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Static Band 1: Ruled Industrial Challenge Matrix ("What's holding you back?") -->
-<section class="bg-[#FAFAFA] border-b border-[#DEDEDE] py-8 sm:py-10">
-    <div class="container">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-            <!-- Left Column -->
-            <div class="lg:col-span-3">
-                <span class="block text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em] text-[#757575]">
-                    Top Performance Problems
-                </span>
-                <h2 class="mt-1.5 text-[24px] sm:text-[26px] font-normal leading-[1.2] text-[#1A3B1B]">
-                    What's
-                    <span class="font-bold border-b-[3px] border-[#F4C300] pb-0.5">holding you back?</span>
-                </h2>
-                <p class="mt-3 text-xs sm:text-[13px] leading-relaxed text-[#666666]">
-                    Common lubrication challenges that impact equipment reliability and production efficiency.
-                </p>
-            </div>
-
-            <!-- Right Unified 4-Cell Ruled Ledger Grid -->
-            <div class="lg:col-span-9 bg-white border border-[#DEDEDE] rounded-[4px] grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#DEDEDE]">
-                <!-- Challenge 01 -->
-                <button
-                    type="button"
-                    class="open-global-contact-modal group relative flex flex-col justify-between p-5 text-left hover:bg-[#FEF9E6]/50 transition-colors cursor-pointer"
-                    data-modal-eyebrow="CHALLENGE DIAGNOSTIC"
-                    data-modal-title="Solve Bearing Failure Under Load"
-                    data-subject="Bearing Failure Consultation (<?php echo htmlspecialchars($categoryName, ENT_QUOTES, 'UTF-8'); ?>)">
-                    <div>
-                        <div class="flex items-center justify-between text-[#757575] mb-3">
-                            <span class="text-[11px] font-bold tracking-[0.12em]">01</span>
-                            <svg class="w-5 h-5 text-[#1A3B1B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                                <circle cx="12" cy="12" r="9" />
-                                <circle cx="12" cy="12" r="3.5" />
-                                <circle cx="12" cy="5.5" r="0.7" fill="currentColor" />
-                                <circle cx="12" cy="18.5" r="0.7" fill="currentColor" />
-                                <circle cx="5.5" cy="12" r="0.7" fill="currentColor" />
-                                <circle cx="18.5" cy="12" r="0.7" fill="currentColor" />
-                            </svg>
-                        </div>
-                        <h3 class="text-[15px] font-bold leading-snug text-[#1C1C1C]">
-                            Bearing failure under heavy load
-                        </h3>
-                        <p class="mt-1.5 text-xs leading-relaxed text-[#666666]">
-                            Premature seizure &amp; film breakdown under shock stress.
-                        </p>
-                    </div>
-                    <span class="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#1A3B1B] group-hover:translate-x-0.5 transition-transform">
-                        <span>Consult Engineer</span>
-                        <span>&rarr;</span>
-                    </span>
-                    <span class="absolute bottom-0 left-0 h-[3px] w-0 bg-[#F4C300] group-hover:w-full transition-all duration-300"></span>
-                </button>
-
-                <!-- Challenge 02 -->
-                <button
-                    type="button"
-                    class="open-global-contact-modal group relative flex flex-col justify-between p-5 text-left hover:bg-[#FEF9E6]/50 transition-colors cursor-pointer"
-                    data-modal-eyebrow="CHALLENGE DIAGNOSTIC"
-                    data-modal-title="Prevent Contamination &amp; Water Ingress"
-                    data-subject="Water & Scale Washout Consultation (<?php echo htmlspecialchars($categoryName, ENT_QUOTES, 'UTF-8'); ?>)">
-                    <div>
-                        <div class="flex items-center justify-between text-[#757575] mb-3">
-                            <span class="text-[11px] font-bold tracking-[0.12em]">02</span>
-                            <svg class="w-5 h-5 text-[#1A3B1B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3.5C12 3.5 6 10.2 6 14.5a6 6 0 1012 0c0-4.3-6-11-6-11z" />
-                            </svg>
-                        </div>
-                        <h3 class="text-[15px] font-bold leading-snug text-[#1C1C1C]">
-                            Scale, dust &amp; water ingress
-                        </h3>
-                        <p class="mt-1.5 text-xs leading-relaxed text-[#666666]">
-                            Washout, corrosion &amp; abrasive contaminant entry.
-                        </p>
-                    </div>
-                    <span class="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#1A3B1B] group-hover:translate-x-0.5 transition-transform">
-                        <span>Consult Engineer</span>
-                        <span>&rarr;</span>
-                    </span>
-                    <span class="absolute bottom-0 left-0 h-[3px] w-0 bg-[#F4C300] group-hover:w-full transition-all duration-300"></span>
-                </button>
-
-                <!-- Challenge 03 -->
-                <button
-                    type="button"
-                    class="open-global-contact-modal group relative flex flex-col justify-between p-5 text-left hover:bg-[#FEF9E6]/50 transition-colors cursor-pointer"
-                    data-modal-eyebrow="CHALLENGE DIAGNOSTIC"
-                    data-modal-title="Stabilize High-Temperature Operations"
-                    data-subject="High Temperature Lubrication Consultation (<?php echo htmlspecialchars($categoryName, ENT_QUOTES, 'UTF-8'); ?>)">
-                    <div>
-                        <div class="flex items-center justify-between text-[#757575] mb-3">
-                            <span class="text-[11px] font-bold tracking-[0.12em]">03</span>
-                            <svg class="w-5 h-5 text-[#1A3B1B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M14 14.76V5a2 2 0 10-4 0v9.76a3.5 3.5 0 104 0z" />
-                                <circle cx="12" cy="17.5" r="1.1" fill="currentColor" />
-                            </svg>
-                        </div>
-                        <h3 class="text-[15px] font-bold leading-snug text-[#1C1C1C]">
-                            High operating temperature
-                        </h3>
-                        <p class="mt-1.5 text-xs leading-relaxed text-[#666666]">
-                            Thermal oxidation, oil bleed &amp; frequent re-greasing.
-                        </p>
-                    </div>
-                    <span class="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#1A3B1B] group-hover:translate-x-0.5 transition-transform">
-                        <span>Consult Engineer</span>
-                        <span>&rarr;</span>
-                    </span>
-                    <span class="absolute bottom-0 left-0 h-[3px] w-0 bg-[#F4C300] group-hover:w-full transition-all duration-300"></span>
-                </button>
-
-                <!-- Challenge 04 -->
-                <button
-                    type="button"
-                    class="open-global-contact-modal group relative flex flex-col justify-between p-5 text-left hover:bg-[#FEF9E6]/50 transition-colors cursor-pointer"
-                    data-modal-eyebrow="CHALLENGE DIAGNOSTIC"
-                    data-modal-title="Reduce Friction &amp; Gear Wear"
-                    data-subject="Gear & Metal Wear Consultation (<?php echo htmlspecialchars($categoryName, ENT_QUOTES, 'UTF-8'); ?>)">
-                    <div>
-                        <div class="flex items-center justify-between text-[#757575] mb-3">
-                            <span class="text-[11px] font-bold tracking-[0.12em]">04</span>
-                            <svg class="w-5 h-5 text-[#1A3B1B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-                                <circle cx="12" cy="12" r="3" />
-                            </svg>
-                        </div>
-                        <h3 class="text-[15px] font-bold leading-snug text-[#1C1C1C]">
-                            Friction &amp; gear wear
-                        </h3>
-                        <p class="mt-1.5 text-xs leading-relaxed text-[#666666]">
-                            Surface pitting, scuffing &amp; excessive power draw.
-                        </p>
-                    </div>
-                    <span class="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#1A3B1B] group-hover:translate-x-0.5 transition-transform">
-                        <span>Consult Engineer</span>
-                        <span>&rarr;</span>
-                    </span>
-                    <span class="absolute bottom-0 left-0 h-[3px] w-0 bg-[#F4C300] group-hover:w-full transition-all duration-300"></span>
-                </button>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Static Band 2: Plant-Wide Value Chain Timeline ("Where MOSIL works in your plant") -->
-<section class="bg-[#EAECEA] border-b border-[#DEDEDE] py-8 sm:py-10">
-    <div class="container">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-            <!-- Left Heading -->
-            <div class="lg:col-span-3">
-                <span class="block text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em] text-[#575757]">
-                    Where MOSIL Works in Your Plant
-                </span>
-                <h2 class="mt-1.5 text-[24px] sm:text-[26px] font-normal leading-[1.2] text-[#1A3B1B]">
-                    Lubrication solutions
-                    <span class="font-bold border-b-[3px] border-[#F4C300] pb-0.5 inline-block">across your value chain.</span>
-                </h2>
-            </div>
-
-            <!-- Right 5-Stage Sequential Engineering Track -->
-            <div class="lg:col-span-9 relative">
-                <!-- Continuous Connecting Track Line on Desktop -->
-                <div class="hidden md:block absolute top-[21px] left-10 right-10 h-[2px] bg-[#AAB2A8]/65 z-0"></div>
-
-                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 relative z-10">
-                    <!-- Stage 01 -->
-                    <div class="flex flex-col items-start md:items-center md:text-center">
-                        <div class="relative flex h-11 w-11 items-center justify-center rounded-full bg-white border-2 border-[#1A3B1B] text-xs font-bold text-[#1A3B1B] shadow-xs">
-                            01
-                            <span class="absolute -top-0.5 -right-0.5 h-3 w-3 rounded-full bg-[#F4C300] border-2 border-[#1A3B1B]"></span>
-                        </div>
-                        <h3 class="mt-3 text-[13px] font-bold text-[#1A3B1B] leading-snug">Material Handling</h3>
-                        <p class="mt-1 text-[11px] leading-snug text-[#575757]">Conveyors, idlers, chutes &amp; pulleys</p>
-                    </div>
-
-                    <!-- Stage 02 -->
-                    <div class="flex flex-col items-start md:items-center md:text-center">
-                        <div class="relative flex h-11 w-11 items-center justify-center rounded-full bg-white border-2 border-[#1A3B1B] text-xs font-bold text-[#1A3B1B] shadow-xs">
-                            02
-                            <span class="absolute -top-0.5 -right-0.5 h-3 w-3 rounded-full bg-[#F4C300] border-2 border-[#1A3B1B]"></span>
-                        </div>
-                        <h3 class="mt-3 text-[13px] font-bold text-[#1A3B1B] leading-snug">Thermal Processing</h3>
-                        <p class="mt-1 text-[11px] leading-snug text-[#575757]">Kilns, ovens, dryers &amp; ID/FD fans</p>
-                    </div>
-
-                    <!-- Stage 03 -->
-                    <div class="flex flex-col items-start md:items-center md:text-center">
-                        <div class="relative flex h-11 w-11 items-center justify-center rounded-full bg-white border-2 border-[#1A3B1B] text-xs font-bold text-[#1A3B1B] shadow-xs">
-                            03
-                            <span class="absolute -top-0.5 -right-0.5 h-3 w-3 rounded-full bg-[#F4C300] border-2 border-[#1A3B1B]"></span>
-                        </div>
-                        <h3 class="mt-3 text-[13px] font-bold text-[#1A3B1B] leading-snug">Continuous Lines</h3>
-                        <p class="mt-1 text-[11px] leading-snug text-[#575757]">Pumps, hydraulics &amp; roller bearings</p>
-                    </div>
-
-                    <!-- Stage 04 -->
-                    <div class="flex flex-col items-start md:items-center md:text-center">
-                        <div class="relative flex h-11 w-11 items-center justify-center rounded-full bg-[#1A3B1B] border-2 border-[#1A3B1B] text-xs font-bold text-[#F4C300] shadow-xs">
-                            04
-                            <span class="absolute -top-0.5 -right-0.5 h-3 w-3 rounded-full bg-[#F4C300] border-2 border-[#1A3B1B]"></span>
-                        </div>
-                        <h3 class="mt-3 text-[13px] font-bold text-[#1A3B1B] leading-snug">Heavy Drives</h3>
-                        <p class="mt-1 text-[11px] leading-snug text-[#575757]">Gearboxes, crushers, mills &amp; presses</p>
-                    </div>
-
-                    <!-- Stage 05 -->
-                    <div class="flex flex-col items-start md:items-center md:text-center">
-                        <div class="relative flex h-11 w-11 items-center justify-center rounded-full bg-white border-2 border-[#1A3B1B] text-xs font-bold text-[#1A3B1B] shadow-xs">
-                            05
-                            <span class="absolute -top-0.5 -right-0.5 h-3 w-3 rounded-full bg-[#F4C300] border-2 border-[#1A3B1B]"></span>
-                        </div>
-                        <h3 class="mt-3 text-[13px] font-bold text-[#1A3B1B] leading-snug">Precision Finishing</h3>
-                        <p class="mt-1 text-[11px] leading-snug text-[#575757]">Spindles, chains &amp; assembly lines</p>
-                    </div>
-                </div>
-            </div>
-        </div>
+            <img src="<?php echo SITE_URL; ?>/assets/images/banners/mb-product-listing.png" alt="Product Listing Mobile"
+                class="block md:hidden w-full h-full object-cover object-center" fetchpriority="high">
+        <?php endif; ?>
     </div>
 </section>
 
