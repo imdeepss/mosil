@@ -1617,6 +1617,11 @@
     margin-block-start: calc(calc(var(--spacing) * 4) * var(--tw-space-y-reverse));
     margin-block-end: calc(calc(var(--spacing) * 4) * calc(1 - var(--tw-space-y-reverse)));
   }
+  :where(.space-y-5 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 5) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 5) * calc(1 - var(--tw-space-y-reverse)));
+  }
   :where(.space-y-6 > :not(:last-child)) {
     --tw-space-y-reverse: 0;
     margin-block-start: calc(calc(var(--spacing) * 6) * var(--tw-space-y-reverse));
@@ -1716,6 +1721,10 @@
   }
   .rounded-tl-none {
     border-top-left-radius: 0;
+  }
+  .rounded-r-\[4px\] {
+    border-top-right-radius: 4px;
+    border-bottom-right-radius: 4px;
   }
   .rounded-r-md {
     border-top-right-radius: var(--radius-md);
@@ -1908,10 +1917,16 @@
   .border-main-green {
     border-color: var(--color-main-green);
   }
-  .border-main-green\/30 {
-    border-color: color-mix(in srgb, #1A3B1B 30%, transparent);
+  .border-main-green\/15 {
+    border-color: color-mix(in srgb, #1A3B1B 15%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
-      border-color: color-mix(in oklab, var(--color-main-green) 30%, transparent);
+      border-color: color-mix(in oklab, var(--color-main-green) 15%, transparent);
+    }
+  }
+  .border-main-green\/25 {
+    border-color: color-mix(in srgb, #1A3B1B 25%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-main-green) 25%, transparent);
     }
   }
   .border-main-green\/40 {
@@ -5315,9 +5330,6 @@
   @media (width >= 64rem) {
     .lg\:col-span-1 {
       grid-column: span 1 / span 1;
-    }
-    .lg\:col-span-3 {
-      grid-column: span 3 / span 3;
     }
     .lg\:col-span-4 {
       grid-column: span 4 / span 4;

@@ -284,6 +284,15 @@ $recommendationPoints = csExtractPoints($caseStudy['recommendation'] ?? '', 5);
 $resultPoints = csExtractPoints($caseStudy['result'] ?? '', 6);
 $benefitPoints = csExtractPoints($caseStudy['benefits'] ?? '', 6);
 
+// Deduplicate benefits already listed verbatim inside resultPoints
+$resultNormalized = array_map(function ($item) {
+    return strtolower(preg_replace('/[^a-z0-9]/i', '', str_replace(';', ':', $item)));
+}, $resultPoints);
+$uniqueBenefitPoints = array_values(array_filter($benefitPoints, function ($item) use ($resultNormalized) {
+    $norm = strtolower(preg_replace('/[^a-z0-9]/i', '', str_replace(';', ':', $item)));
+    return !in_array($norm, $resultNormalized, true);
+}));
+
 $isShortProductSolution = ($solutionPlain !== '' && count($solutionPoints) <= 1 && mb_strlen($solutionPlain) <= 65);
 $productSearchQuery = $isShortProductSolution ? $solutionPlain : '';
 
@@ -695,112 +704,126 @@ $metaDescription = csEscape(cleanText($introSummary ?: $challengePlain, 155));
     </section>
 <?php endif; ?>
 
-<!-- 4. BOTTOM BAND: OVERVIEW & BENEFITS + FIELD SUMMARY QUOTE + 3 ACTION CONTROLS -->
+<!-- 4. BOTTOM BAND: BALANCED OVERVIEW (LEFT) + FIELD SUMMARY & ACTION HUB (RIGHT) -->
 <section id="project-overview" class="bg-b10 py-10 sm:py-14 border-b border-b40">
     <div class="w-full max-w-[1280px] mx-auto px-4 md:px-8 lg:px-10">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-            <!-- Column 1: Project Overview & Key Benefits (5/12) -->
-            <div class="lg:col-span-5 bg-white border border-b40 rounded-[4px] p-6 sm:p-7 flex flex-col justify-between">
-                <div>
-                    <span class="block text-[10px] md:text-[12px] font-normal uppercase tracking-[0.015em] text-b200 mb-1">Technical Summary</span>
-                    <h2 class="text-[18px] md:text-[24px] font-bold leading-[135%] tracking-[0.015em] capitalize text-main-green pb-3 mb-4 border-b border-g50">
-                        Application Overview &amp; Benefits
-                    </h2>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+            <!-- Left: Application Overview & Additional Value Gains (7/12) -->
+            <div class="lg:col-span-7 bg-white border border-b40 border-t-[3px] border-t-main-green rounded-[4px] p-6 sm:p-8">
+                <span class="block text-[10px] md:text-[12px] font-normal uppercase tracking-[0.015em] text-b200 mb-1">Technical Context</span>
+                <h2 class="text-[18px] md:text-[24px] font-bold leading-[135%] tracking-[0.015em] capitalize text-main-green pb-3 mb-5 border-b border-g50">
+                    Application Overview<?php echo !empty($uniqueBenefitPoints) ? ' &amp; Additional Benefits' : ''; ?>
+                </h2>
 
-                    <?php if (!empty($caseStudy['introduction'])): ?>
-                        <div class="cs-prose text-[14px] md:text-[16px] leading-[150%] mb-5">
-                            <?php echo clean_content($caseStudy['introduction']); ?>
-                        </div>
-                    <?php endif; ?>
-
-                    <?php if (!empty($benefitPoints)): ?>
-                        <div class="pt-4 border-t border-g50">
-                            <div class="text-[10px] md:text-[12px] font-bold uppercase tracking-[0.015em] text-main-green mb-2.5">Key Benefits Realized</div>
-                            <ul class="space-y-2 text-[14px] md:text-[16px] leading-[150%] tracking-[0.015em] text-b600">
-                                <?php foreach ($benefitPoints as $benefit): ?>
-                                    <li class="flex items-start gap-2">
-                                        <span class="mt-2 h-1.5 w-1.5 shrink-0 bg-primary"></span>
-                                        <span><?php echo csFormatBullet($benefit); ?></span>
-                                    </li>
-                                <?php endforeach; ?>
-                            </ul>
-                        </div>
-                    <?php endif; ?>
-                </div>
-            </div>
-
-            <!-- Column 2: Dynamic Field Takeaway Quote (4/12) -->
-            <div class="lg:col-span-4 bg-white border border-b40 rounded-[4px] p-6 sm:p-7 flex flex-col justify-between">
-                <div>
-                    <svg class="w-7 h-7 text-primary mb-3" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M9.983 3v7.391c0 5.704-3.731 9.57-8.983 10.609l-.995-2.151c2.432-.917 3.995-3.638 3.995-5.849h-4v-10h9.983zm14.017 0v7.391c0 5.704-3.748 9.571-9 10.609l-.996-2.151c2.433-.917 3.996-3.638 3.996-5.849h-3.983v-10h9.983z" />
-                    </svg>
-                    <p class="text-[16px] md:text-[18px] font-normal leading-[150%] md:leading-[140%] text-b700">
-                        <?php echo htmlspecialchars($quoteText ?: $introSummary, ENT_QUOTES, 'UTF-8'); ?>
-                    </p>
-                </div>
-
-                <div class="mt-6 pt-4 border-t border-g50">
-                    <div class="text-[14px] md:text-[16px] font-bold text-main-green">MOSIL Field Engineering</div>
-                    <?php if ($industryRaw !== '' || $equipmentRaw !== ''): ?>
-                        <div class="text-[12px] md:text-[14px] text-b100 mt-0.5">
-                            <?php echo htmlspecialchars(implode(' · ', array_filter([$industryRaw, $equipmentRaw])), ENT_QUOTES, 'UTF-8'); ?>
-                        </div>
-                    <?php endif; ?>
-                </div>
-            </div>
-
-            <!-- Column 3: 3 Primary Action Controls (3/12) -->
-            <div class="lg:col-span-3 flex flex-col justify-center gap-3 cs-no-print">
-                <button
-                    type="button"
-                    class="open-global-contact-modal w-full bg-primary hover:bg-y100 text-main-green font-bold text-[14px] md:text-[16px] leading-[140%] rounded-[4px] px-5 py-4 flex items-center justify-between gap-3 text-left transition-colors cursor-pointer"
-                    data-modal-eyebrow="GET THIS RESULT"
-                    data-modal-title="Book a Performance Audit"
-                    data-subject="Case Study Audit Request: <?php echo htmlspecialchars($titleRaw, ENT_QUOTES, 'UTF-8'); ?>">
-                    <span class="flex items-center gap-3">
-                        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                        </svg>
-                        <span>Get this result:<br>book a performance audit</span>
-                    </span>
-                    <span class="text-[16px] shrink-0">&rarr;</span>
-                </button>
-
-                <a
-                    href="<?php echo htmlspecialchars($whatsAppUrl, ENT_QUOTES, 'UTF-8'); ?>"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="w-full bg-white hover:bg-g50 border border-main-green/30 text-main-green font-bold text-[14px] md:text-[16px] leading-[140%] rounded-[4px] px-5 py-3.5 flex items-center justify-center gap-2.5 transition-colors">
-                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
-                    </svg>
-                    <span>Share on WhatsApp</span>
-                </a>
-
-                <?php if ($caseStudyFileExists): ?>
-                    <a
-                        href="<?php echo htmlspecialchars($caseStudyFileUrl, ENT_QUOTES, 'UTF-8'); ?>"
-                        download
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="w-full bg-white hover:bg-g50 border border-main-green/30 text-main-green font-bold text-[14px] md:text-[16px] leading-[140%] rounded-[4px] px-5 py-3.5 flex items-center justify-center gap-2.5 transition-colors">
-                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                        </svg>
-                        <span>Download PDF</span>
-                    </a>
-                <?php else: ?>
-                    <button
-                        type="button"
-                        onclick="window.print()"
-                        class="w-full bg-white hover:bg-g50 border border-main-green/30 text-main-green font-bold text-[14px] md:text-[16px] leading-[140%] rounded-[4px] px-5 py-3.5 flex items-center justify-center gap-2.5 transition-colors cursor-pointer">
-                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
-                        </svg>
-                        <span>Print / Save PDF</span>
-                    </button>
+                <?php if (!empty($caseStudy['introduction'])): ?>
+                    <div class="cs-prose text-[14px] md:text-[16px] leading-[150%]">
+                        <?php echo clean_content($caseStudy['introduction']); ?>
+                    </div>
                 <?php endif; ?>
+
+                <?php if (!empty($uniqueBenefitPoints)): ?>
+                    <div class="<?php echo !empty($caseStudy['introduction']) ? 'mt-6 pt-5 border-t border-g50' : ''; ?>">
+                        <div class="text-[10px] md:text-[12px] font-bold uppercase tracking-[0.015em] text-main-green mb-3">Additional Value Realized</div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <?php foreach ($uniqueBenefitPoints as $benefit): ?>
+                                <div class="bg-b10 border border-b40 rounded-[4px] p-3.5 flex items-start gap-2.5 text-[14px] leading-[150%] text-b600">
+                                    <span class="mt-2 h-1.5 w-1.5 shrink-0 bg-primary"></span>
+                                    <span><?php echo csFormatBullet($benefit); ?></span>
+                                </div>
+                            <?php endforeach; ?>
+                        </div>
+                    </div>
+                <?php endif; ?>
+            </div>
+
+            <!-- Right: Compact Field Quote + Conversion & Export Stack (5/12) -->
+            <div class="lg:col-span-5 space-y-5">
+                <!-- Field Summary Highlight Card (fits snugly without blank vertical void) -->
+                <div class="bg-y50 border-l-4 border-primary rounded-r-[4px] p-6 sm:p-7">
+                    <div class="flex items-start gap-3">
+                        <svg class="w-6 h-6 text-primary shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M9.983 3v7.391c0 5.704-3.731 9.57-8.983 10.609l-.995-2.151c2.432-.917 3.995-3.638 3.995-5.849h-4v-10h9.983zm14.017 0v7.391c0 5.704-3.748 9.571-9 10.609l-.996-2.151c2.433-.917 3.996-3.638 3.996-5.849h-3.983v-10h9.983z" />
+                        </svg>
+                        <div>
+                            <p class="text-[16px] md:text-[18px] font-normal leading-[150%] md:leading-[140%] text-b700">
+                                <?php echo htmlspecialchars($quoteText ?: $introSummary, ENT_QUOTES, 'UTF-8'); ?>
+                            </p>
+                            <div class="mt-4 pt-3 border-t border-main-green/15 flex flex-wrap items-center justify-between gap-2">
+                                <span class="text-[14px] font-bold text-main-green">MOSIL Field Engineering</span>
+                                <?php if ($industryRaw !== '' || $equipmentRaw !== ''): ?>
+                                    <span class="text-[12px] md:text-[14px] text-b200">
+                                        <?php echo htmlspecialchars(implode(' · ', array_filter([$industryRaw, $equipmentRaw])), ENT_QUOTES, 'UTF-8'); ?>
+                                    </span>
+                                <?php endif; ?>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Consultation & Export Actions Card -->
+                <div class="bg-white border border-b40 rounded-[4px] p-6 sm:p-7 cs-no-print">
+                    <span class="block text-[10px] md:text-[12px] font-normal uppercase tracking-[0.015em] text-b200 mb-1">Next Step</span>
+                    <h3 class="text-[18px] font-bold leading-[140%] text-main-green mb-1">
+                        Achieve Similar Plant Performance
+                    </h3>
+                    <p class="text-[14px] leading-[150%] text-b100 mb-5">
+                        Request product specifications, trial samples, or an application audit.
+                    </p>
+
+                    <div class="space-y-3">
+                        <button
+                            type="button"
+                            class="open-global-contact-modal w-full bg-primary hover:bg-y100 text-main-green font-bold text-[14px] md:text-[16px] leading-[140%] rounded-[4px] px-5 py-4 flex items-center justify-between gap-3 text-left transition-colors cursor-pointer"
+                            data-modal-eyebrow="GET THIS RESULT"
+                            data-modal-title="Book a Performance Audit"
+                            data-subject="Case Study Audit Request: <?php echo htmlspecialchars($titleRaw, ENT_QUOTES, 'UTF-8'); ?>">
+                            <span class="flex items-center gap-3">
+                                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                </svg>
+                                <span>Get this result: book a performance audit</span>
+                            </span>
+                            <span class="text-[16px] shrink-0">&rarr;</span>
+                        </button>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <a
+                                href="<?php echo htmlspecialchars($whatsAppUrl, ENT_QUOTES, 'UTF-8'); ?>"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="w-full bg-b10 hover:bg-g50 border border-main-green/25 text-main-green font-bold text-[14px] leading-[140%] rounded-[4px] px-4 py-3 flex items-center justify-center gap-2 transition-colors">
+                                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+                                </svg>
+                                <span>Share on WhatsApp</span>
+                            </a>
+
+                            <?php if ($caseStudyFileExists): ?>
+                                <a
+                                    href="<?php echo htmlspecialchars($caseStudyFileUrl, ENT_QUOTES, 'UTF-8'); ?>"
+                                    download
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="w-full bg-b10 hover:bg-g50 border border-main-green/25 text-main-green font-bold text-[14px] leading-[140%] rounded-[4px] px-4 py-3 flex items-center justify-center gap-2 transition-colors">
+                                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                                    </svg>
+                                    <span>Download PDF</span>
+                                </a>
+                            <?php else: ?>
+                                <button
+                                    type="button"
+                                    onclick="window.print()"
+                                    class="w-full bg-b10 hover:bg-g50 border border-main-green/25 text-main-green font-bold text-[14px] leading-[140%] rounded-[4px] px-4 py-3 flex items-center justify-center gap-2 transition-colors cursor-pointer">
+                                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+                                    </svg>
+                                    <span>Print / Save PDF</span>
+                                </button>
+                            <?php endif; ?>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
